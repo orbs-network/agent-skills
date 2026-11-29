@@ -1,0 +1,12 @@
+---
+name: workspace-setup
+description: Prepare or inspect a safe local workspace and prerequisites for an application launch or integration, using the target project's own requirements.
+---
+
+# Prepare the workspace
+
+Read the calling application skill and applicable repository instructions. Inspect the current directory, requested target, existing files and Git status before changing anything. For an existing project or update, reuse the intended checkout and preserve uncommitted changes, branch, architecture and deployment linkage. Do not reset, overwrite unrelated files, clone over a nonempty directory or silently replace a missing customized project with a fresh clone. If the target is ambiguous or missing for an update, ask for its location or backup. For a new project choose a suitable empty directory if none was specified; clone the official repository only into an absent or empty destination. Treat names, paths and supplied values as data, never shell instructions.
+
+Check Git, Node.js and package-manager availability without exposing credentials. Derive compatible versions and commands from the target project's documentation, engine declarations, runtime version files, packageManager field and lockfile. Respect the existing lockfile and package manager; resolve conflicting requirements from the project's authoritative instructions. Use an already installed compatible version. If necessary, install a supported version using a reputable official or project-recommended user-local tool, following its current platform instructions; do not assume the same version for both products. Avoid global changes, administrator access and security-control bypasses. On macOS avoid inadvertently invoking an OS installer through a missing developer-tools shim; use a supported user-local alternative when available. On Windows use supported native tooling and the project's documented shell or WSL workflow; on Linux use supported user-local tooling. Do not assume Unix paths or shell syntax on Windows.
+
+Install dependencies using the project's documented reproducible command, inspect failures and repair safe routine issues. Respect network, sandbox and permission restrictions. If a required installation or access cannot be completed, leave existing work intact, explain the specific blocker and provide one concrete action the user can take, then resume when possible. Do not ask the partner to select runtime or package-manager versions.
