@@ -1,6 +1,35 @@
 # Shared partner launch skills
 
-These skills are shared workflow guidance. The application launch or integration skill owns product configuration, security requirements, build, verification and activation. Existing `netlify-hosting` and `walletconnect-setup` entry paths remain supported.
+This repository contains shared workflow guidance and the product launch, theme, and Perps API integration skills. The application launch or integration skill owns product configuration, security requirements, build, verification and activation. The `hosting-selection` skill includes the Netlify procedure; `walletconnect-setup` remains a separate workflow.
+
+## Skills
+
+| Skill | Purpose |
+| --- | --- |
+| [perpetual-hub-dex-launch](skills/perpetual-hub-dex-launch/SKILL.md) | Launch or update a Perpetual Hub website |
+| [perpetual-hub-theme](skills/perpetual-hub-theme/SKILL.md) | Brand the Perpetual Hub frontend |
+| [perpetual-hub-api-integration](skills/perpetual-hub-api-integration/SKILL.md) | Integrate with the Perps API |
+| [spot-dex-launch](skills/spot-dex-launch/SKILL.md) | Launch or update a Spot app |
+| [spot-api-integration](skills/spot-api-integration/SKILL.md) | Integrate Spot advanced orders directly without the SDK |
+| [spot-theme](skills/spot-theme/SKILL.md) | Brand the Spot app |
+| [launch-policy](skills/launch-policy/SKILL.md) | Shared launch and integration policy |
+| [workspace-setup](skills/workspace-setup/SKILL.md) | Prepare the workspace |
+| [hosting-selection](skills/hosting-selection/SKILL.md) | Choose compatible hosting and configure Netlify |
+| [walletconnect-setup](skills/walletconnect-setup/SKILL.md) | Configure or hand off wallet pairing |
+
+Product-specific launch and theme skills cover different applications. Provider and wallet fallback references retain application-specific requirements and provide continuity when the pinned shared guidance is unavailable.
+
+## Ownership
+
+| Owner | Instructions maintained there |
+| --- | --- |
+| `agent-skills` | Shared launch workflows, product launch and theme skills, and the Perps API integration skill and condensed reference |
+| `perpetual-hub-frontend` and `orbs-spot` | Product implementation, runtime configuration, branding preview and deployment behavior |
+| `spot-ui` | Version-matched swap, advanced-order and migration skills bundled with the SDK |
+| `spot-integration-docs` | Perps API guide; keep the shared skill reference in sync with guide changes |
+| `partner-portal` | User intent, submitted setup values and links to the owning product instructions |
+
+Change shared behavior once here. Update each product pin after checking compatibility. Product-specific procedures live here; SDK integration skills and examples ship with the SDK.
 
 ## Loading from an application skill
 
@@ -20,8 +49,7 @@ Both application launch skills should read these exact entries before the releva
 
 - `skills/launch-policy/SKILL.md` — policy and handoff for all flows.
 - `skills/workspace-setup/SKILL.md` — workspace preparation.
-- `skills/hosting-selection/SKILL.md` — authorized hosting selection, using the app's deployment profile.
-- `skills/netlify-hosting/SKILL.md` — when Netlify is selected.
+- `skills/hosting-selection/SKILL.md` — authorized hosting selection, using the app's deployment profile; follow its Netlify reference when Netlify is selected.
 - `skills/walletconnect-setup/SKILL.md` — when WalletConnect setup or handoff is relevant.
 
 A direct immutable entry URL has the form `https://github.com/orbs-network/agent-skills/blob/<FULL_COMMIT_SHA>/skills/launch-policy/SKILL.md`; replace the path for each entry. Do not use a placeholder as a real pin. The application must supply its own exact reviewed pin and deployment profile. The shared policy does not override explicit user requirements, application security prerequisites or more restrictive agent permissions.
@@ -30,4 +58,4 @@ If remote access fails, use an already available copy only if its exact revision
 
 ## Release coordination
 
-The new instructions must be committed, reviewed and made reachable on the official remote before either application or the portal pins them. Obtain the release commit with `git rev-parse HEAD` after that release, verify that the official remote serves that exact commit, and use the same SHA for all entries above in each compatible application release. No pre-existing commit contains these uncommitted changes. Test a fresh agent session and keep older published revisions available for existing consumers.
+The new instructions must be committed, reviewed and made reachable on the official remote before either application or the portal pins them. Obtain the release commit with `git rev-parse HEAD` after that release, verify that the official remote serves that exact commit, and use the same SHA for all entries above in each compatible application release. Test a fresh agent session and keep older published revisions available for existing consumers.

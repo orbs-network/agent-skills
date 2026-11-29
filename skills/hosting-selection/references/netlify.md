@@ -1,8 +1,3 @@
----
-name: netlify-hosting
-description: Publish or update a partner-owned web application on Netlify after its application-specific build and preview are ready. Use when a launch workflow or user selects Netlify hosting, including authentication, site ownership, deployment, and verification.
----
-
 # Host an application on Netlify
 
 Use this skill for the shared hosting workflow. The calling application skill owns its build, framework configuration, environment variables, security requirements, application checks, and any separate activation process. Read those requirements first and follow them throughout; a Next.js app with server routes and a static SPA require different deployments. Do not assume a static upload works for every app.
