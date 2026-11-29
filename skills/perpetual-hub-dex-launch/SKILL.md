@@ -233,7 +233,7 @@ assets, contrast checks and local preview mechanics.
    yourself. Share a clickable local app link; use screenshots when the partner
    cannot open it. Color swatches alone are not an application preview. One
    coherent proposal is enough unless useful alternatives remain open. Run
-   `npm run dev` with the original requested partner ID and use the actual reported port. A validated
+   `npm run dev` with the original requested partner ID and use the actual reported port. The development server proxies public REST and WebSocket traffic, allowing live market data in the local app without the deployed website’s origin allowlisting. Verify that data actually loads; local proxy success does not prove hosted connectivity. A validated
    empty discovery response automatically shows the real UI read-only with
    public market data, display-only metadata and a permanent coming-soon toast;
    the navbar chain selector and connection buttons are hidden, and wallets,

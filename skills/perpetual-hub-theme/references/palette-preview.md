@@ -103,7 +103,7 @@ port it actually reports (currently the repository config uses 5174):
 npm run dev
 ```
 
-Give the partner a clickable link for each candidate to the **real application**:
+The dev server proxies public REST and WebSocket traffic so the local app can display live market data without waiting for the deployed origin to be allowed. Verify that it loads; this does not establish trading activation or hosted connectivity. Give the partner a clickable link for each candidate to the **real application**:
 
 ```text
 http://localhost:5174/?themeBg=07050d&themeAccent=6675f7
@@ -125,7 +125,7 @@ Keep the requested ID. This uses public market reads from the existing global
 lane and display-only chain metadata, and disables wallets, private/account
 reads and mutations. A permanent coming-soon toast explains that trading is not
 yet available. No preview flag is needed, and no fake candles, orders or balances
-are provided. For a pending partner, open `?themePreview=components` in the local development server to show non-interactive examples of the primary, secondary, Long and Short button styles. This panel does not enable trading. The wallet picker, signing and funded states remain outside this
+are provided. For a pending partner, if the checkout supports `?themePreview=components`, open it in the local development server to show non-interactive examples of the primary, secondary, Long and Short button styles. This panel does not enable trading. If unavailable, report that primary actions cannot be reviewed in the pending state. The wallet picker, signing and funded states remain outside this
 review while approval is pending. Do not manually switch the ID or add fallback
 contracts/mocks. Connection or validation errors still show Retry; resolve or
 record those blockers. A successful visual review does not confirm partner
