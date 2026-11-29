@@ -7,9 +7,11 @@ This repository contains shared workflow guidance and the product launch, theme,
 | Skill | Purpose |
 | --- | --- |
 | [perpetual-hub-dex-launch](skills/perpetual-hub-dex-launch/SKILL.md) | Launch or update a Perpetual Hub website |
+| [perpetual-hub-dex-sync](skills/perpetual-hub-dex-sync/SKILL.md) | Sync upstream fixes and redeploy an existing Perpetual Hub site |
 | [perpetual-hub-theme](skills/perpetual-hub-theme/SKILL.md) | Brand the Perpetual Hub frontend |
 | [perpetual-hub-api-integration](skills/perpetual-hub-api-integration/SKILL.md) | Integrate with the Perps API |
 | [spot-dex-launch](skills/spot-dex-launch/SKILL.md) | Launch or update a Spot app |
+| [spot-dex-sync](skills/spot-dex-sync/SKILL.md) | Sync upstream fixes and redeploy an existing Spot site |
 | [spot-api-integration](skills/spot-api-integration/SKILL.md) | Integrate Spot advanced orders directly without the SDK |
 | [spot-theme](skills/spot-theme/SKILL.md) | Brand the Spot app |
 | [launch-policy](skills/launch-policy/SKILL.md) | Shared launch and integration policy |

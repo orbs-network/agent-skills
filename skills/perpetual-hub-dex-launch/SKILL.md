@@ -16,13 +16,13 @@ tools, configuration, fixes and verification yourself using the current checkout
 Ask only for essential business/identity information, undelegated branding,
 ambiguous account/resource ownership, personal authorization or spending approval.
 Explain progress and blockers plainly; keep technical output in local notes.
-Preserve the logo → appearance → preview sequence and existing authorizations.
+Preserve consolidated branding intake, preview and existing authorizations.
 For a local-preview-only request, finish local review/checks and stop before
 hosting account setup or public upload. Do not infer publication from review.
 
 ## Shared workflow
 
-Read the [shared launch policy](https://github.com/orbs-network/agent-skills/blob/ee2d8acb1d87840660f592d6a56e4f1c2c5b5905/skills/launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. A verified clean copy at the pinned commit or the official raw files at that revision work without installing a skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
+Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. Use a verified clean copy or official raw files at the same revision as this skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
 
 ## Accept a short brief
 
@@ -210,24 +210,8 @@ changes. Follow the
 [`perpetual-hub-theme` skill](../perpetual-hub-theme/SKILL.md) for palette generation,
 assets, contrast checks and local preview mechanics.
 
-1. **Collect the logo first.** Reuse supplied assets or inspect a supplied company
-   website's public branding through the theme skill. Reuse clearly authorized
-   logo assets; do not ask for an upload when the needed logo is already available.
-   If it is missing, ask:
-   “Please attach your logo or give its local file path. You can also choose
-   text-only branding.” Wait for the logo reply or an explicit skip/delegation
-   before asking the appearance question. Keep this question focused on the
-   logo; do not bundle colors, theme mode, hosting or wallet setup into it.
-2. **Ask about theme and colors next.** After the logo is supplied or skipped,
-   inspect any supplied asset and ask only for missing, undelegated choices:
-   “Do you prefer a dark or light theme? Is there a brand color you'd like,
-   or should I suggest one from your logo?” Accept color names, supplied hex
-   values or natural-language preferences; do not require hex codes. If there is no
-   logo, offer the default brand color instead of logo-derived colors. Label
-   image-derived suggestions as approximate. Do not ask for individual tokens
-   or repeat choices already supplied with the logo or brief. If the app name is
-   still missing, include “What name should appear in the app?” in this same
-   appearance question; reuse a supplied name or explicit naming delegation.
+1. **Collect missing branding together.** Reuse supplied assets or clearly authorized public branding. Ask one concise question for any missing logo, light/dark preference, primary color and app name. Invite the user to attach a logo in chat or choose text-only branding; accept color names and natural language. Do not repeat supplied or delegated choices. Image-derived colors are approximate.
+2. Inspect supplied assets and apply the answers, or sensible defaults when the user delegates. Do not make logo intake a prerequisite for discussing colors.
 3. If colors are omitted or delegated, take a suitable primary color from the
    supplied logo/website, identifying it as approximate, or use `#6675f7`. Use the chosen
    mode, with dark as the default when the partner has no preference. The theme

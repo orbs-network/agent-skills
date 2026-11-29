@@ -19,16 +19,7 @@ Reuse choices, assets and delegation already supplied. If the partner supplies
 their company website as a branding source, inspect its public logo, name and
 visual language first; see [branding-assets.md](references/branding-assets.md#branding-from-a-supplied-website).
 Reuse clearly authorized assets and identify inferred colors as approximate.
-For a new brand without an available logo, first
-ask for the logo file or local path, offering text-only branding. After the logo
-reply or explicit skip, inspect any supplied asset and ask a separate question about
-missing dark/light preference and primary brand color. Accept familiar color
-names, natural-language feedback and optional hex codes; do not require hex. A
-suitable approximate logo color can be suggested in that second question.
-Skip either question if its choices are already supplied or delegated; a launch
-must not repeat the intake when handing off to this skill. Obtain any missing
-app name in the appearance question, reusing a clearly identified company name
-from the supplied website or explicit naming delegation. Do not ask for individual
+Ask one concise question for missing branding: a logo attachment or text-only choice, dark/light preference, primary color and app name. Accept color names, natural language and optional hex codes. Reuse supplied or delegated choices and do not repeat launch intake. Identify colors inferred from a logo as approximate. Do not ask for individual
 theme tokens or insist on colors before showing a preview. Never invent or
 substitute the backend partner ID. Preserve existing fonts and component styles
 unless the requested customization calls for changing them.
@@ -145,6 +136,6 @@ wallet dialog and footer credit separately. Verify QR codes
 remain readable if nearby branding changes. Report inaccessible authenticated
 or funded states as coverage gaps rather than fabricating them.
 
-Record the completed change, checks and gaps in `docs/changelog.md`. Report which
+For a partner launch record branding, checks and gaps in the ignored `DEPLOYMENT.md`; for upstream changes use `docs/changelog.md`. Report which
 appearance fields changed and what they affect. A theme change does not authorize
 committing, pushing, publishing or deploying.

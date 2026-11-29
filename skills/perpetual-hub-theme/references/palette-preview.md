@@ -125,7 +125,7 @@ Keep the requested ID. This uses public market reads from the existing global
 lane and display-only chain metadata, and disables wallets, private/account
 reads and mutations. A permanent coming-soon toast explains that trading is not
 yet available. No preview flag is needed, and no fake candles, orders or balances
-are provided. The wallet picker, signing and funded states remain outside this
+are provided. For a pending partner, open `?themePreview=components` in the local development server to show non-interactive examples of the primary, secondary, Long and Short button styles. This panel does not enable trading. The wallet picker, signing and funded states remain outside this
 review while approval is pending. Do not manually switch the ID or add fallback
 contracts/mocks. Connection or validation errors still show Retry; resolve or
 record those blockers. A successful visual review does not confirm partner

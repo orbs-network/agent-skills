@@ -15,7 +15,7 @@ or authorized for this partner; public accessibility alone does not establish
 permission to reuse unrelated third-party marks. Copy an appropriate authorized
 asset locally instead of relying on a fragile remote hotlink. Record its source
 and local path. If assets cannot be retrieved, offer the existing text fallback
-or ask for the logo file at the normal logo stage; do not stall on a login-only
+or ask for a logo attachment in the branding question; do not stall on a login-only
 brand portal. Label sampled colors as approximate, derive accessible seeds and
 preserve the app's typography/layout unless a change was requested. A supplied
 website does not waive missing dark/light choices or design review.

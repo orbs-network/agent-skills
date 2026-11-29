@@ -9,7 +9,7 @@ Turn a partner's brief into a branded copy of this app, preview it, and (when as
 
 ## Shared workflow
 
-Read the [shared launch policy](https://github.com/orbs-network/agent-skills/blob/ee2d8acb1d87840660f592d6a56e4f1c2c5b5905/skills/launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. A verified clean copy at the pinned commit or the official raw files at that revision work without installing a skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
+Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. Use a verified clean copy or official raw files at the same revision as this skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
 
 ## Ground rules
 
@@ -30,24 +30,20 @@ Collect from the brief, asking only for what is missing and necessary:
 | --- | --- | --- |
 | App name, logo, light/dark default, primary color | `APP_*` (see spot-theme) | Ask once; offer text-only branding; choose reversible defaults if the user delegated design |
 | Spot partner ID | `NEXT_PARTNER` | Use the one supplied by the Portal; otherwise `external`. Don't ask about activation as a routine setup question; clarify or report uncertainty when it matters to the handoff |
-| Stable app ID | `APP_ID` | Derive a unique, non-`orbs` camelCase ID from the app name. Distinct from `NEXT_PARTNER` |
-| Chains and RPC | `RPC_URLS` (JSON chain ID → URL) or `RPC_URL` (chain-aware gateway) | Reuse a suitable existing partner-owned paid RPC service when present. Otherwise explain why production needs a paid RPC and help the user get one. The agent determines and configures the networks |
+| Stable app ID | `APP_ID` | Use the supplied deployment ID, or derive a unique, non-`orbs` camelCase ID from the app name with an `App` suffix; ensure it differs from `NEXT_PARTNER` |
+| Chains and RPC | App defaults; optional `RPC_URLS` or `RPC_URL` overrides | Use the app’s default RPC endpoints unless the user requests an override. Determine intended networks from the brief and app configuration |
 | WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Without it, injected wallets and Safe still work; explain setup at handoff |
 
-### Help with RPC
+### Networks and RPC
 
-- Infer intended networks from the brief, existing partner settings and available service information. Check which networks the app, partner and provider support; do not assume an endpoint for one network supports others. If the intended networks cannot be determined, ask a plain-language question such as which networks their customers should trade on, offering relevant choices. Do not ask for chain IDs or JSON.
-- Complete a requested branding preview before asking for an RPC account. Explain in plain language: “Your app uses an RPC service to read blockchain data and get quotes. The default free endpoint is rate-limited and is not suitable for a live Spot app; traffic can interrupt quotes and other functions. You need a paid RPC plan with enough capacity for your networks and expected traffic.” A paid plan can also have limits; it does not guarantee unlimited use.
-- Reuse a suitable paid service the user already owns. Otherwise suggest [Alchemy pay-as-you-go](https://www.alchemy.com/pricing) or [Quicknode paid plans](https://www.quicknode.com/pricing) as starting points, or respect their preferred provider. Check current chain coverage, supported methods, request-rate and monthly capacity, pricing, overages and spending controls against their expected usage before recommending a plan. Explain the likely costs and limits without inventing a traffic estimate; configure alerts or spending caps when the user authorizes them and the provider supports them. Free website hosting and paid RPC are separate costs; a free-hosting request does not authorize paid RPC billing. If the user declines or cannot obtain suitable paid RPC, continue the local branding preview and report live functionality as blocked rather than presenting the default free endpoint as production-ready.
-- Help the user locate the provider's HTTP endpoint URLs and use a secure input method when available.
-- Guide them to sign up or sign in in their own browser, completing authentication themselves. With available tools and authorization, help create or select their project and obtain the endpoint URLs; otherwise give short, current step-by-step guidance using the provider's documentation. Ask the user to share the endpoint URLs only if the agent cannot retrieve them securely. Never request passwords, private keys or recovery phrases. Do not create a paid plan or enable billing without explicit authorization.
-- Configure the supplied endpoints yourself and verify their network identities with read-only checks without exposing URLs or credentials. If signup or access is blocked, continue branding and any available preview, explain what remains unavailable, and resume once access is provided. Never use another partner's credentials or substitute a public endpoint without checking its suitability and the user's constraints.
+- Infer intended networks from the brief, existing partner settings and the app's supported networks. If they cannot be determined and the choice matters, ask which networks customers should trade on.
+- The app's default RPC endpoints require no partner account or RPC configuration. Verify their availability and network identity using the current README's checks; report failures or rate limits without claiming a paid provider is required. If the user chooses custom endpoints, follow the README's network selection rules and keep credentials server-side. Public defaults can see users' IP and wallet addresses and may throttle or become unavailable; report relevant limitations at handoff.
 
 ## 2. Configure
 
 1. Use the Node version in `.nvmrc` and the versions documented in `README.md`; run `yarn install --frozen-lockfile`.
 2. Put assets in `public/` and reference them with root-relative paths (`/brand/logo.svg`).
-3. Write partner values, including supplied RPC endpoints, into the ignored `.env.local`, keeping unrelated entries. Map chain-specific endpoints to `RPC_URLS`, or use `RPC_URL` for a chain-aware gateway. Apply branding with the spot-theme skill. Do not print secret values or expose them in command output.
+3. Write partner values, including custom RPC endpoints only if requested, into the ignored `.env.local`, keeping unrelated entries. Map chain-specific endpoints to `RPC_URLS`, or use `RPC_URL` for a chain-aware gateway. Apply branding with the spot-theme skill. Do not print secret values or expose them in command output.
 4. Remember that `NEXT_PARTNER`, `NEXT_PUBLIC_*`, branding and the RPC network list are fixed at build time: restart `yarn dev` and rebuild after changes.
 
 ## 3. Configure the partner build
@@ -56,8 +52,8 @@ Set `NEXT_PUBLIC_DEVELOPER_TOOLS=false` in the local and hosting build environme
 
 ## 4. Preview and validate
 
-1. For a design review before RPC setup, run `SPOT_BRAND_PREVIEW=true yarn dev` and open the home page. Verify the configured name, logo and theme at desktop and mobile widths. This local view shows branded swap panels with wallets and live quotes disabled. Share an accessible preview where supported. If the request ends at a branding preview, report what was reviewed and stop.
-2. For the full app, configure the partner RPC and restart without preview mode. Run `yarn typecheck`, `yarn lint` and `yarn build`. Check branding, metadata, light/dark themes, swap and advanced-order forms, history, menus and the wallet dialog using read-only interactions.
+1. For an isolated design review, run `SPOT_BRAND_PREVIEW=true yarn dev` and open the home page. Verify the configured name, logo and theme at desktop and mobile widths. This local view shows branded swap panels with wallets and live quotes disabled. Share an accessible preview where supported. If the request ends at a branding preview, report what was reviewed and stop.
+2. For the full app, use the default RPC configuration or the user’s requested override and restart without preview mode. Run `yarn typecheck`, `yarn lint` and `yarn build`. Check branding, metadata, light/dark themes, swap and advanced-order forms, history, menus and the wallet dialog using read-only interactions.
 3. Compare the configured interface with the unmodified reference at the same sizes and themes using the reference URL from the README or a temporary detached worktree. Keep the partner checkout on its current branch. Report any checks blocked by missing access.
 4. Respect requested design review and publication approval. An instruction to finalize the design alone authorizes design completion only. If publication was already authorized, proceed after the required checks and approvals.
 

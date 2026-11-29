@@ -1,8 +1,7 @@
 # Choose network access without a technical questionnaire
 
 Read when checking network connectivity or when the partner has no RPC service.
-This is an agent task, not another intake stage. Keep the logo → appearance →
-preview → hosting sequence and requested partner identity.
+This is an agent task, not another intake stage. Keep the branding → preview → hosting sequence and requested partner identity.
 
 ## Start with the app's existing defaults
 

@@ -184,3 +184,7 @@ the trading tab restores the configured title after unmount, and explorer
 breadcrumbs use the requested product name. Type, lint and build checks do not
 prove every color has sufficient contrast or every image fits; desktop/mobile
 visual review remains necessary for visible edits.
+
+## Geometry and emphasis
+
+For a requested rounder appearance, `--radius` in `src/index.css` controls mapped Tailwind radius utilities; explicit radius classes are unaffected. Header text size is owned by `HeaderBrand.tsx` and `HeaderMobileNavigationDrawer.tsx`, and button variants by `src/components/ui/button.tsx`. Make component changes only when requested, keep shared theme colors, and verify desktop and mobile.
