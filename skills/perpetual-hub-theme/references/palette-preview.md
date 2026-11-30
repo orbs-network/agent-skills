@@ -103,7 +103,7 @@ port it actually reports (currently the repository config uses 5174):
 npm run dev
 ```
 
-The dev server proxies public REST and WebSocket traffic so the local app can display live market data without waiting for the deployed origin to be allowed. Verify that it loads; this does not establish trading activation or hosted connectivity. Give the partner a clickable link for each candidate to the **real application**:
+The dev server proxies public REST and WebSocket traffic so the local app can display live market data without waiting for the deployed origin to be allowed. Verify that it loads; this does not establish trading activation or hosted connectivity. Open the live **real application** preview in the user-visible app window and give the partner a clickable browser link for each candidate before asking for approval. Keep the server running during review. If either view or link is inaccessible, explain and resolve the limitation before requesting approval; do not claim the partner saw it. Show revisions in the window and share their browser links again:
 
 ```text
 http://localhost:5174/?themeBg=07050d&themeAccent=6675f7

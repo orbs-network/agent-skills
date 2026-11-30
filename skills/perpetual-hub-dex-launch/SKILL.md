@@ -63,7 +63,7 @@ Keep questions in this order, asking only for missing, undelegated choices:
 4. **Hosting and website address:** only after design review, respect the supplied
    provider or self-hosting choice. Otherwise reuse a suitable authorized hosting
    account when available, with Netlify as the default recommendation for a new
-   account. Use shared hosting selection for address naming, then handle the selected provider's availability, account setup and login.
+   account. For a new hosted site, offer two choices: enter the desired website URL or let the agent select an available address, unless the choice was already supplied or explicitly delegated. Suggest a provider subdomain and wait for the choice. Then handle the selected provider's availability, account setup and login.
 5. **Result and handoff:** verify and share the published website, or deliver
    the checked build for self-hosting. Report activation status and leave any
    missing WalletConnect setup as concise written instructions.
@@ -93,7 +93,7 @@ continue without an extra design-approval question. Otherwise, an unanswered
 preview is not acceptance.
 
 Pause only for required missing information or action: the source/partner ID,
-a reserved design choice, an invalid/taken requested address, conflicting site
+a reserved design choice, a missing or invalid/taken website address, conflicting site
 ownership, hosting login/MFA or costs outside the authorized limit. Continue
 independent local work while waiting. Keep website publication and trading
 activation separate. Do not ask the partner to resolve team-only approval facts.
@@ -230,8 +230,7 @@ assets, contrast checks and local preview mechanics.
    through the shared theme configuration, not per-component color edits.
 5. Generate a working local preview of the branded application, with the actual
    name/logo on reachable screens and proposed palette. Check desktop and mobile
-   yourself. Share a clickable local app link; use screenshots when the partner
-   cannot open it. Color swatches alone are not an application preview. One
+   yourself. Open the live preview in the user-visible app window and share a clickable local URL that the partner can open in a browser before asking for approval. Keep the server running while they review. If either view or link cannot be made accessible, explain the limitation and resolve it before requesting approval; do not claim the partner saw it. Color swatches alone are not an application preview. One
    coherent proposal is enough unless useful alternatives remain open. Run
    `npm run dev` with the original requested partner ID and use the actual reported port. The development server proxies public REST and WebSocket traffic, allowing live market data in the local app without the deployed website’s origin allowlisting. Verify that data actually loads; local proxy success does not prove hosted connectivity. A validated
    empty discovery response automatically shows the real UI read-only with
@@ -253,7 +252,7 @@ assets, contrast checks and local preview mechanics.
 6. Invite adjustments before finalizing: “Here is your branded preview. Would
    you like changes to the logo, primary color, or dark/light theme, or should I
    use this version?” Apply requested changes, rerun contrast/visual checks and
-   show the revised preview until accepted. Leave the preview ready while the
+   show the revised preview in the window and share its browser link until accepted. Leave the preview ready while the
    reply is pending; silence is not acceptance. An explicit instruction to finalize the design or skip design review permits
    completing the authorized work without another design approval; delegation
    of colors alone does not. A general launch/publication request alone
@@ -290,7 +289,7 @@ account/site inspection, name selection, creation, upload and checks. Reuse
 existing authorization without requiring another tool connection. The agent
 handles provider setup; the partner should not navigate dashboards, copy tokens
 or run commands.
-Only hand off necessary signup/login/MFA or an account/spending decision.
+Ask for a missing website address and hand off necessary signup/login/MFA or an account/spending decision.
 Follow the selected reference's login handoff and settings procedure;
 routine settings are not another partner questionnaire.
 
@@ -300,7 +299,7 @@ site setup, and resume on observable success. Follow the reference's plan,
 ownership and access checks. Use a build handoff when chosen, signup is declined
 or access remains unavailable, not simply because signup has not happened yet.
 
-Choose an available address from the DEX name unless the partner supplied one. Reuse an existing site's URL unless a rename is requested.
+For a new hosted site, offer two choices: enter a preferred URL or let the agent select an available address, unless the partner already supplied one or explicitly delegated address selection. Wait for the choice before creating the site. Suggest a name based on the DEX name, and verify availability before creating the site. Reuse an existing site's URL unless a rename is requested.
 For self-hosting, prepare the checked production build and written instructions
 instead of creating a provider account/site or asking for a Netlify name.
 
@@ -373,11 +372,14 @@ Use this fixed, short final handoff, replacing each value with actual results:
 
 ```text
 Website: <published — verified stable clickable address / publication pending — reason / temporary public preview — URL and verified expiry, permanent publication pending>.
-Trading activation: <verified active / waiting for the team>.
+Trading activation: <verified active / pending — explain that the partner ID must be added and activated by the team, and identify any other confirmed outstanding requirements>.
+Local preview: <clickable local URL and what works / unavailable — reason>.
 Hosted connectivity: REST <result>; WebSocket <result>.
 Optional wallet pairing: <tested / deferred / blocked>.
 Your next action: <one concrete action, or no action needed now>.
 ```
+
+When activation is pending, plainly explain that the published app may show a coming-soon state or lack trading and wallet functionality until the team adds and activates the partner ID and completes any required origin approvals. Do not assert a specific cause unless confirmed. Keep the local development server running and provide its actual clickable URL after checking it; explain that its development proxy can load public market data for local design review while hosted access is pending, but does not activate trading or prove production connectivity. If the local preview or proxy does not work, report the failure rather than promising a working link.
 
 Give a short reason for a blocked/unverified result. Do not count a public ticker
 or local proxy as hosted connectivity, infer origin approval from generic errors,

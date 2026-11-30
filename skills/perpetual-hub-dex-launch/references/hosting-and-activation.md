@@ -131,7 +131,7 @@ Track these states independently:
 - **Trading activation pending** until the team confirms the assigned partner
   ID, enabled networks and authoritative discovery/configuration, approves the
   exact published browser origin for REST/CORS and WebSockets, and applicable
-  live connectivity checks pass. Record each unresolved item.
+  live connectivity checks pass. Record each unresolved item. In the final handoff, explain that the production app can remain limited until the team adds and activates the partner ID and completes any required origin approvals. Provide the verified local preview URL with the development server running, and explain that its proxy can show public market data for design review; it does not enable trading or establish production connectivity. Report any local preview or proxy failure rather than claiming it works.
 
 When a network/RPC issue appears, follow [network-and-rpc.md](network-and-rpc.md)
 to distinguish it from backend access and pending approval. Use existing public
