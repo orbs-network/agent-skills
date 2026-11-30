@@ -15,11 +15,11 @@ for the creator to host themselves instead.
 
 ## Follow the hosting choice
 
-Apply the [main skill’s pinned shared hosting selection](../SKILL.md#shared-workflow) after the branded preview. This product supports static SPA upload and self-hosting. Verify existing site linkage against `DEPLOYMENT.md`. Use a temporary public preview only when requested.
+Apply the [main skill’s shared hosting selection on `master`](../SKILL.md#shared-workflow) after the branded preview. This product supports static SPA upload and self-hosting. Verify existing site linkage against `DEPLOYMENT.md`. Use a temporary public preview only when requested.
 
 Read only the selected hosting procedure:
 
-- **Netlify:** Read and follow the Netlify procedure at the pinned shared revision for account, cost, naming, deployment and hosting verification. Also follow [netlify.md](netlify.md) for this app's static `dist/` build, SPA redirects and app-specific checks. If the shared skill cannot be accessed, use the complete local Netlify procedure as a fallback and report that the shared skill was unavailable.
+- **Netlify:** Read and follow the Netlify procedure from the shared workflow on `master` for account, cost, naming, deployment and hosting verification. Also follow [netlify.md](netlify.md) for this app's static `dist/` build, SPA redirects and app-specific checks. If the shared skill cannot be accessed, use the complete local Netlify procedure as a fallback and report that the shared skill was unavailable.
 - **Cloudflare Pages:** [cloudflare-pages.md](cloudflare-pages.md) covers
   authorized Direct Upload, preview/production branches and SPA behavior.
 - **Vercel:** [vercel.md](vercel.md) covers the verified project, local Build

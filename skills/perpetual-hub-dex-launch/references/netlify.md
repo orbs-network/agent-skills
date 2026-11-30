@@ -64,7 +64,7 @@ terms, including the actual account's legacy plan if applicable. Apply the share
 
 ## Choose and verify the Netlify address
 
-Follow the Netlify naming procedure in the [main skill’s pinned shared workflow](../SKILL.md#shared-workflow). For an offline fallback, derive a valid name from the DEX name, try an available variant if needed and verify the project ID, ownership and stable hostname returned by Netlify. If the partner explicitly requested an unavailable address, ask before substituting. Record the stable origin in `DEPLOYMENT.md` for activation and wallet configuration. Direct upload uses the approved static `dist/` artifact.
+Follow the Netlify naming procedure in the [main skill’s shared workflow on `master`](../SKILL.md#shared-workflow). For an offline fallback, derive a valid name from the DEX name, try an available variant if needed and verify the project ID, ownership and stable hostname returned by Netlify. If the partner explicitly requested an unavailable address, ask before substituting. Record the stable origin in `DEPLOYMENT.md` for activation and wallet configuration. Direct upload uses the approved static `dist/` artifact.
 
 For an existing intended site, reuse its recorded ID and stable URL. Do not ask
 for another name or create a replacement site on ordinary updates. A requested

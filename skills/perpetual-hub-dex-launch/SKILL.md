@@ -22,7 +22,7 @@ hosting account setup or public upload. Do not infer publication from review.
 
 ## Shared workflow
 
-Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. Use a verified clean copy or official raw files at the same revision as this skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
+Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Load shared references from the official `master` branch, using the same verified checkout as this skill for consistency. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
 
 ## Accept a short brief
 
@@ -281,7 +281,7 @@ availability checks and site creation. Do not open hosting dashboards or
 ask hosting questions during logo collection, color selection or preview review. Reuse
 supplied choices and existing site records without repeating questions.
 
-Use the pinned shared hosting-selection procedure with the static SPA profile in
+Use the shared hosting-selection procedure on `master` with the static SPA profile in
 [hosting-and-activation.md](references/hosting-and-activation.md). Preserve the
 existing site and URL on updates and honor requests for self-hosting.
 

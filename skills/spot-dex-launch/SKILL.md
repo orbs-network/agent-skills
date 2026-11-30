@@ -9,7 +9,7 @@ Turn a partner's brief into a branded copy of this app, preview it, and (when as
 
 ## Shared workflow
 
-Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Resolve every shared reference at that same revision. Use a verified clean copy or official raw files at the same revision as this skill. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
+Read the [shared launch policy](../launch-policy/SKILL.md) and its workspace setup instructions before preparing the project. Load shared references from the official `master` branch, using the same verified checkout as this skill for consistency. Load hosting selection only for an authorized publication, Netlify guidance only for Netlify, and wallet setup when applicable. Keep the product-specific configuration, checks and review gates below. If instructions are unavailable, continue local work and use the documented product fallback where it covers the missing step.
 
 ## Ground rules
 
@@ -67,11 +67,11 @@ For Vercel, use the existing `vercel.json` where suitable and check [current Ver
 
 ### Netlify
 
-Follow the Netlify procedure from the pinned shared workflow for sign-in, account ownership, cost and site naming. If unavailable, use the [Netlify fallback](references/netlify-fallback.md). In either case apply the [Spot-specific Netlify requirements](references/netlify-requirements.md) for build, environment and rate limiting.
+Follow the Netlify procedure from the shared workflow on `master` for sign-in, account ownership, cost and site naming. If unavailable, use the [Netlify fallback](references/netlify-fallback.md). In either case apply the [Spot-specific Netlify requirements](references/netlify-requirements.md) for build, environment and rate limiting.
 
 ## WalletConnect setup
 
-When configuring or handing off WalletConnect, load the WalletConnect skill from the pinned shared workflow. Keep Spot's `NEXT_PUBLIC_PROJECT_ID` build-time configuration and the verification and handoff steps below. If the shared skill cannot be accessed, follow the [local WalletConnect fallback](references/walletconnect-fallback.md) and report that the shared skill was unavailable. WalletConnect is optional and must not block launch when no ID was supplied.
+When configuring or handing off WalletConnect, load the WalletConnect skill from the shared workflow on `master`. Keep Spot's `NEXT_PUBLIC_PROJECT_ID` build-time configuration and the verification and handoff steps below. If the shared skill cannot be accessed, follow the [local WalletConnect fallback](references/walletconnect-fallback.md) and report that the shared skill was unavailable. WalletConnect is optional and must not block launch when no ID was supplied.
 
 ## 6. Verify
 

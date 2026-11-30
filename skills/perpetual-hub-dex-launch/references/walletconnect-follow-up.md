@@ -4,7 +4,7 @@ Read this when preparing the final handoff for missing/deferred WalletConnect
 setup, or when the partner later explicitly requests that update. Paths are
 relative to the app repository root. This is not part of branding or hosting setup.
 
-Use the WalletConnect skill in the [pinned shared workflow](../SKILL.md#shared-workflow) for the common Reown workflow. Keep the Perps-specific behavior below. If the shared skill cannot be accessed, use this complete local procedure and report that it was unavailable.
+Use the WalletConnect skill in the [shared workflow on `master`](../SKILL.md#shared-workflow) for the common Reown workflow. Keep the Perps-specific behavior below. If the shared skill cannot be accessed, use this complete local procedure and report that it was unavailable.
 
 Read that guidance yourself; do not ask the creator to install or invoke it.
 If the GitHub page is inaccessible, try its official raw file once, then use
