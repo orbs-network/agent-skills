@@ -1,7 +1,7 @@
 # Choose network access without a technical questionnaire
 
 Read when checking network connectivity or when the partner has no RPC service.
-This is an agent task, not another intake stage. Keep the branding → preview → hosting sequence and requested partner identity.
+This is an agent task, not another intake stage. Keep the branding → preview → hosting sequence and fixed global backend identity.
 
 ## Start with the app's existing defaults
 
@@ -19,7 +19,7 @@ in a brief are activation requests, not enabled trading lanes. With pending
 approval, read-only display metadata uses zero contract/collateral addresses
 and can show a different network from the request. Never treat a successful
 display-network RPC check as approval or proof of requested-network support.
-Do not change the partner ID to `global` to make a diagnostic pass.
+The backend partner ID is always `global`.
 
 ## Check the right connection
 

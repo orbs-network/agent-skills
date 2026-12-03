@@ -18,8 +18,10 @@ contract/authentication, record submission as **not configured** or **blocked**;
 continue the otherwise-authorized publication and provide one real manual route
 in the handoff if supplied.
 
-Send only documented metadata, preserving the exact partner ID and the verified
-stable HTTPS site address. Use a deploy ID or canonical origin only if required
+Send only documented metadata, preserving identifiers exactly as required by the
+callback contract and the verified stable HTTPS site address. The app backend
+partner ID is `global`; do not assume an onboarding identifier or affiliate code
+is interchangeable with it. Use a deploy ID or canonical origin only if required
 by the contract; do not substitute a draft URL or invent fields. Keep build
 files, local environment values, wallet keys and browser/session data out of the
 payload. Send credentials only to their intended service, never across a

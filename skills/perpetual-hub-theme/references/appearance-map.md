@@ -84,12 +84,12 @@ report does not establish whole-app readability.
 
 | Field or file | What it changes |
 | --- | --- |
-| `name` | Header accessible name and responsive text-only fallback; document title; wallet app name; points and position-share branding. It does not rename the backend partner ID. |
-| `logoUrl` | Compact app icon. Header and points sharing omit it when empty; text-only header/drawer names remain visible. Also fallback for wallet app icon and position share. |
+| `name` | Header accessible name and responsive text-only fallback; document title; wallet app name; position-share branding. It does not rename the backend partner ID. |
+| `logoUrl` | Compact app icon. Header omits it when empty; text-only header/drawer names remain visible. Also fallback for wallet app icon and position share. |
 | `wordmarkUrl` | Full horizontal brand lockup. Header uses it at 24px high/max 112px wide; navigation drawer at 28px high/max 128px. When present, header and position-share card suppress separate brand-name text. Mobile header hides the extra name only when a logo is present; text-only names remain visible. |
 | `favicon` | Browser icon through build and runtime code; preferred wallet app icon in `src/config/wagmi.ts`. Supported MIME inference covers `.svg`, `.png`, `.webp`; inspect handling if another format is requested. |
 | `previewImageUrl`, `previewImageType` | Configured OG/Twitter image, large-image card and OG MIME metadata through `vite.config.ts` and runtime `applyTheme`. This is a social card asset, not a replacement for the compact icon. |
-| `docsUrl`, `supportUrl`, `policyUrls` | Footer, referral documentation and terms acceptance links. Blank policy URLs hide footer links and render plain labels in terms acceptance. Update when requested; branding alone does not establish new legal URLs. |
+| `docsUrl`, `supportUrl`, `policyUrls` | Footer and terms acceptance links. Blank policy URLs hide footer links and render plain labels in terms acceptance. Update when requested; branding alone does not establish new legal URLs. |
 | `index.html` | Initial description, `og:title`/description and Twitter title/description are authored separately from config. The build plugin always writes document title and `theme-color` from the configured name/base, plus configured favicon/image tags. The checked-in initial theme-color also matches the current default base. Check `dist/index.html`, especially after a name change or removal of an old image. |
 | Explorer breadcrumbs | `src/pages/RollupExplorerPage.tsx` and `src/pages/RollupDetailPage.tsx` read `partner.name` for the application breadcrumb label. They follow a configured product rename automatically; preserve the existing navigation links. |
 
@@ -144,9 +144,8 @@ surfaces instead of automatically replacing it with the application brand.
 - **Toasts:** `src/components/ToastContainer.tsx` selects its light/dark scheme
   from the applied surface and uses app tokens for its classes.
 - **PNG exports:** `src/components/bottom-tabs/PositionShareModal.tsx` uses
-  `wordmarkUrl ?? logoUrl` and `partner.theme.surface`. Points use the compact logo
-  in `src/pages/points/PointsPageView.tsx`; `shareImage.ts` also uses the configured
-  surface and embeds fonts. These exports read configured values directly, so
+  `wordmarkUrl ?? logoUrl` and `partner.theme.surface`. This export reads configured
+  values directly, so
   temporary applied-color previews do not guarantee matching export backgrounds.
   Position-share referral links also use the current browser origin.
 - **Fonts/geometry:** `src/index.css` declares bundled Inter fonts but body uses a
@@ -159,8 +158,7 @@ surfaces instead of automatically replacing it with the application brand.
 - **Intrinsic imagery:** QR white backgrounds and chain/token assets have their
   own colors. Keep QR contrast and actual network/token identification intact.
 - **Feature flags:** `themedOrderButtons`, `pillTradingAccountActions`,
-  `orderSizeInlineCounterpart` and referral-code behavior are
-  configuration options with behavioral/layout effects. `componentClassNames`
+  `orderSizeInlineCounterpart` are configuration options with behavioral/layout effects. `componentClassNames`
   currently allows side-button radius styling. They are not palette tokens;
   do not enable them incidentally during a color or logo edit.
 
@@ -179,7 +177,7 @@ There is no automated test suite or token-coverage check. Inspect
 `src/components/header` for accessible brand rendering, and the chart/share
 consumers above for appearance and export behavior.
 
-During a rename, check that backend identity still comes from `VITE_PARTNER`,
+During a rename, check that backend identity remains `global`,
 the trading tab restores the configured title after unmount, and explorer
 breadcrumbs use the requested product name. Type, lint and build checks do not
 prove every color has sufficient contrast or every image fits; desktop/mobile

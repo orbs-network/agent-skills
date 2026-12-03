@@ -128,10 +128,10 @@ Track these states independently:
   publication, activation and wallet pairing; do not infer missing origin approval
   from a generic network error.
 - **Optional wallet pairing:** tested, deferred or blocked, with its own reason.
-- **Trading activation pending** until the team confirms the assigned partner
-  ID, enabled networks and authoritative discovery/configuration, approves the
+- **Trading activation pending** until the team confirms the global lane, enabled networks and authoritative
+  discovery/configuration, approves the
   exact published browser origin for REST/CORS and WebSockets, and applicable
-  live connectivity checks pass. Record each unresolved item. In the final handoff, explain that the production app can remain limited until the team adds and activates the partner ID and completes any required origin approvals. Provide the verified local preview URL with the development server running, and explain that its proxy can show public market data for design review; it does not enable trading or establish production connectivity. Report any local preview or proxy failure rather than claiming it works.
+  live connectivity checks pass. Record each unresolved item. In the final handoff, explain that the production app can remain limited until the team completes the required activation and origin approvals. Provide the verified local preview URL with the development server running, and explain that its proxy can show public market data for design review; it does not enable trading or establish production connectivity. Report any local preview or proxy failure rather than claiming it works.
 
 When a network/RPC issue appears, follow [network-and-rpc.md](network-and-rpc.md)
 to distinguish it from backend access and pending approval. Use existing public
@@ -147,8 +147,8 @@ is provided, explicitly report **activation contact not provided**; do not ask t
 verify team-only facts or message the team without authorization.
 
 At this source version, `fetchPartnerChains` is an explicitly temporary fixture
-for `global` only. Other requested partners return no active chains until the real
-discovery integration and activation exist. A validated empty chain response
+for `global` only; the app always requests that lane. The fixture does not
+prove authoritative discovery or trading activation. A validated empty chain response
 shows the branded UI read-only with a permanent coming-soon toast; it does not
 grant trading access. Its permanent clock toast is at the top right on desktop; mobile uses a compact
 status area below the navbar with reserved layout space. The chain selector and
@@ -156,7 +156,7 @@ wallet connection buttons are hidden. Market/configuration failures show a
 separate connection message and failed-panel Retry controls, not endless loading. Explain this as an
 expected pending-activation state, not as a setup error or a missing WalletConnect
 ID. This happens automatically for local and built/hosted
-sites; use `npm run dev` for branding review without changing the requested ID.
+sites; use `npm run dev` for branding review with the configured affiliate ID.
 Verify the coming-soon state for an empty response or Retry for connection or
 validation errors.
 Record account/wallet/trading checks as blocked instead of claiming activation.

@@ -37,7 +37,7 @@ previewImageType: 'image/png',
 For text-only branding, set `logoUrl: ''`, remove `wordmarkUrl` and clear or
 replace old favicon/social-image fields and their static HTML tags. Do not leave
 the previous brand's icon in a partner preview. The header and drawer support a responsive text-only name fallback. Check
-long names on mobile and the points/position share surfaces; empty image paths
+long names on mobile and the position share surface; empty image paths
 must be omitted, not rendered as broken images.
 
 These are example paths, not assets to create automatically. Inspect supplied
@@ -49,7 +49,7 @@ their intended slots. Do not stretch a square logo into a wordmark.
 A supplied wordmark can render independently of a compact logo.
 `logo-color` colors header text, not a logo loaded through `<img>`; edit the asset
 when its baked-in colors need changing. Keep accessible names tied to `name`.
-Inspect both headers, wallet metadata, position sharing and points sharing—the
+Inspect both headers, wallet metadata, and position sharing—the
 same logo field does not render identically everywhere.
 
 Review `index.html` when changing the brand name, descriptions or social images.

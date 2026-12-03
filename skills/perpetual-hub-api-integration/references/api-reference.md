@@ -2,10 +2,10 @@
 
 Condensed from the partner integration guide (API v1, guide updated
 16 November 2026). The guide is the source of truth: `content/perps-api.md` in
-this repository, published at
+the `spot-integration-docs` repository, published at
 `https://spot-integration-docs.vercel.app/perps/api` (raw Markdown at
 `/perps/api.md`). Update this file whenever the guide changes. Example values
-are illustrative.
+are illustrative. The affiliate flow below also reflects the referral API and the public trading client.
 
 ## Contents
 
@@ -24,7 +24,7 @@ are illustrative.
 
 ## 1. Connection and routing
 
-Global example lane (production, real USDC). Partner integrations require their own confirmed configuration.
+New Portal integrations use the `global` partner on the selected network. The table shows the production Arbitrum One configuration. Confirm the chain and contracts for the requested network.
 
 | Value | Global |
 | --- | --- |
@@ -40,8 +40,9 @@ Global example lane (production, real USDC). Partner integrations require their 
   config together (key, contract, endpoints); never mix lanes.
 - Keep verifying contract and deposit contract as separate config names even
   when equal.
-- Every REST request sends `X-Partner-Chain-Key: <partnerId>:<chainId>`; JSON
-  writes also send `Content-Type: application/json`. No API key or bearer token:
+- Send matching `X-Partner-ID`, `X-Chain-ID` and `X-Partner-Chain-Key`
+  headers. A Portal setup on Arbitrum One sends `global`, `42161` and
+  `global:42161`, respectively. JSON writes also send `Content-Type: application/json`. No API key or bearer token:
   writes are authorized by body signatures.
 - Backend REST needs no Origin/CORS. Browser REST needs the app origin
   allowlisted. WebSocket (browser or backend) requires an allowlisted `Origin`.
@@ -56,6 +57,9 @@ Global example lane (production, real USDC). Partner integrations require their 
 | GET | `/api/v1/markets` | Market catalogue and execution filters (array) |
 | GET | `/api/v1/risk-config` | Leverage, MM brackets, fee tiers |
 | POST | `/api/v1/auth/login` | Register/replace session key |
+| GET | `/api/v1/referrals/check/{code}?partnerId={partnerId}` | Check Affiliate ID registration |
+| GET | `/api/v1/referrals/user/{address}?partnerId={partnerId}` | Read the account wallet’s existing link |
+| POST | `/api/v1/referrals/link` | Permanently link a consenting account wallet to a registered code |
 | GET | `/api/v1/prices` | Cached mark prices |
 | GET | `/api/v1/market-data` | Display prices, 24h stats, funding |
 | GET | `/api/v1/market-data/klines` | Optional candles |
@@ -75,6 +79,30 @@ Global example lane (production, real USDC). Partner integrations require their 
 | POST | `/api/v1/withdraw` | Withdrawal request |
 
 Deposits are on-chain only; there is no REST deposit endpoint.
+
+### Affiliate referrals
+
+Use the lane headers from §1 on all three requests. For new Portal setups,
+`partnerId` in the query, body and signed message is `global`. Normalize the
+submitted Affiliate ID by trimming and uppercasing it. Valid codes match
+`^[A-Z0-9_-]{1,30}$`.
+
+1. Check the normalized code on the selected lane. For example,
+   `GET /api/v1/referrals/check/EXAMPLE_DEX1?partnerId=global`. Inspect
+   `valid` even on HTTP 200. A failed request leaves registration unknown.
+2. Read `GET /api/v1/referrals/user/{address}?partnerId=global` for the
+   trading account wallet. A matching `linkedCode.code` completes the flow.
+   Preserve a different existing link and report the mismatch. A successful
+   summary with no `linkedCode` means the wallet is unlinked. The owner of a
+   code cannot link their own wallet to it.
+3. With the unlinked wallet owner’s consent, have the account wallet sign
+   `LinkReferralCode` using the lane domain, hash and field order in §5.
+   Send `POST /api/v1/referrals/link` with JSON
+   `{ partnerId, user, code, timestamp, signature }`. Use the same normalized
+   code and Unix millisecond timestamp that the wallet signed.
+4. HTTP 201 returns `{ partnerId, userAddress, code, referrerAddress, linkedAt }`.
+   After a timeout or `409 REFERRAL_LINK_EXISTS`, reread the wallet summary.
+   Count attribution as confirmed only when the stored code matches.
 
 ## 3. Market discovery and filters
 
@@ -139,7 +167,7 @@ Rules:
   rounding a user's size or price.
 
 Time: signed timestamps must be ≤ 30 s old and ≤ 2 s ahead of service time
-(WebSocket auth: ±5 min). Generate immediately before signing.
+(WebSocket auth and referral linking: ±5 min). Generate immediately before signing.
 
 ## 5. Signing and sessions
 
@@ -148,6 +176,7 @@ Signer roles:
 | Action | Signer |
 | --- | --- |
 | Login (register/replace session) | Account wallet |
+| Link a referral code | Account wallet |
 | Order, cancel, replace, leverage | Session key (wallet may also sign directly) |
 | Private WebSocket subscription | Session key (required) |
 | Withdrawal | Account wallet only |
@@ -179,6 +208,7 @@ Typed definitions (field order matters; every type starts with
 | --- | --- |
 | `Login` | `sessionPublicKey: string`, `sessionExpiresAt: uint256`, `timestamp: uint256` |
 | `WebSocketAuth` | `timestamp: uint256` |
+| `LinkReferralCode` | `partnerId: string`, `code: string`, `timestamp: uint256` |
 | `Order` | `symbol: string`, `orderType: string`, `side: string`, `quantity: uint256`, `price: uint256`, `stopPrice: uint256`, `reduceOnly: bool`, `closePosition: bool`, `timeInForce: string`, `timestamp: uint256` |
 | `BracketOrder` | `symbol: string`, `side: string`, `orderType: string` (note: side before orderType), `quantity`, `price`, `stopPrice`, `reduceOnly`, `closePosition`, `timeInForce`, `timestamp`, `takeProfitType: string`, `takeProfitStopPrice: uint256`, `takeProfitPrice: uint256`, `stopLossType: string`, `stopLossStopPrice: uint256`, `stopLossPrice: uint256` |
 | `Cancel` | `orderId: uint256`, `timestamp: uint256` |
@@ -494,6 +524,11 @@ retry that changes timestamp, ID or signature.
 ## 12. Acceptance checklist
 
 Exercise mutation scenarios using fixtures during onboarding. Any live funded acceptance follows the separate authorization procedure in the parent skill.
+
+For affiliate attribution, use fixtures for an unregistered code, an unavailable
+check, an unlinked consenting wallet, a matching link and a conflicting link.
+Verify the signed fields and reconcile an ambiguous link submission by reading
+the wallet summary.
 
 Configuration matches onboarding; unit conversions (6-decimal token, 1e6 REST,
 1e6 legacy / decimal / 1e18 signed prices); fine-tick prices round-trip and
