@@ -1,6 +1,6 @@
 ---
 name: perpetual-hub-api-integration
-description: Build or review an integration with the Perpetual Hub (Orbs Perps) partner API — REST endpoints, partner-chain routing, EIP-712 signing and session keys, market/limit/bracket/replacement/cancel orders, leverage, on-chain collateral deposits, withdrawals, account history, WebSocket streams, exact numeric scales, and retry/reconciliation rules. Use when writing code that calls the perps API, signs its payloads, converts its amounts or prices, or handles its streams and errors, with no Perpetual Hub SDK.
+description: Build or review an integration with the Perpetual Hub (Orbs Perps) partner API — REST endpoints, partner-chain routing, Affiliate ID referral linking, EIP-712 signing and session keys, market/limit/bracket/replacement/cancel orders, leverage, on-chain collateral deposits, withdrawals, account history, WebSocket streams, exact numeric scales, and retry/reconciliation rules. Use when writing code that calls the perps API, signs its payloads, converts its amounts or prices, or handles its streams and errors, with no Perpetual Hub SDK.
 ---
 
 # Perpetual Hub perps API integration
@@ -25,7 +25,26 @@ Collect the lane configuration as one unit and keep it together:
 - collateral token address and its `decimals()`
 - the account wallet, and an allowlisted WebSocket `Origin`
 
-Use only the partner's confirmed lane. The Global configuration in the reference is a production example with real funds. While assignment is pending, implement parameterized configuration and exercise local fixtures. Once the lane is confirmed, compare read-only config and markets responses with the expected chain, contracts and assets before enabling any live integration.
+For new Portal integrations, use `global` as the backend partner ID and the
+numeric chain ID from the brief for REST routing, WebSocket subscriptions and
+signing. Preserve the confirmed lane for legacy integrations. Verify the
+selected network, contracts and assets with read-only config and markets
+requests. Use fixtures while activation is pending.
+
+### Send the Affiliate ID
+
+Use the exact submitted Affiliate ID from the Portal brief as the referral
+code. Keep it separate from the DEX display name and the backend partner ID.
+Send it in the referral check and as `code` in the wallet-signed referral link.
+Order bodies, order signatures and lane headers retain their usual fields.
+
+Check registration and read the trading account wallet’s existing link first.
+Link an unlinked account only with the wallet owner’s explicit consent.
+Preserve existing links. For integrations following the frontend’s affiliate
+gate, require a verified matching link before opening orders and keep cancels
+and reduce-only exits available to existing sessions. For a partner-controlled
+trading account, check that account’s wallet. See the [referral requests and
+signing fields](references/api-reference.md#affiliate-referrals) for the wire format.
 
 ## Non-negotiable rules
 
@@ -81,6 +100,7 @@ A separate request must specify the test wallet, confirmed lane, actions and spe
 | Action | Signer |
 | --- | --- |
 | `Login` (register/replace the session) | Account wallet |
+| `LinkReferralCode` (permanent affiliate link) | Account wallet |
 | `Order`, `BracketOrder`, `Cancel`, `Leverage` | Session key |
 | `WebSocketAuth` for private channels | Session key |
 | `Withdrawal` | Account wallet only |

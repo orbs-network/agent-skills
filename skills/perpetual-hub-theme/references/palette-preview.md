@@ -121,13 +121,12 @@ Inspect and show the branded desktop and mobile layout, chart and a reachable
 dialog. Give screenshots if local links cannot be opened, clearly identifying
 the candidate and viewport. A validated empty discovery response automatically
 renders the real app read-only for branding review, locally and in production.
-Keep the requested ID. This uses public market reads from the existing global
+The backend identity is fixed to `global`. This uses public market reads from that
 lane and display-only chain metadata, and disables wallets, private/account
 reads and mutations. A permanent coming-soon toast explains that trading is not
 yet available. No preview flag is needed, and no fake candles, orders or balances
 are provided. For a pending partner, if the checkout supports `?themePreview=components`, open it in the local development server to show non-interactive examples of the primary, secondary, Long and Short button styles. This panel does not enable trading. If unavailable, report that primary actions cannot be reviewed in the pending state. The wallet picker, signing and funded states remain outside this
-review while approval is pending. Do not manually switch the ID or add fallback
-contracts/mocks. Connection or validation errors still show Retry; resolve or
+review while approval is pending. Do not change the fixed identity or add fallback contracts/mocks. Connection or validation errors still show Retry; resolve or
 record those blockers. A successful visual review does not confirm partner
 approval, hosted connectivity or trading access.
 
@@ -156,7 +155,7 @@ Use `createTheme(seeds, overrides)` for a necessary exception; record why it is
 needed. Preview URLs cannot carry overrides. Apply those candidates temporarily
 to config and show the app with `?themePreview=reset` so saved seeds cannot mask
 them. Recheck the persisted result with preview state cleared, then build and
-inspect `dist/index.html`. PNG position/points exports use the configured palette,
+inspect `dist/index.html`. PNG position exports use the configured palette,
 so URL-only preview colors do not verify exports; check them after persistence
 when accessible. RainbowKit and WalletConnect limits are in the appearance map.
 

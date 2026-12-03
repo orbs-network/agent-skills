@@ -13,7 +13,7 @@ Replace descriptions with actual values; record configured status, never secrets
 
 ```markdown
 # Deployment
-- Project / requested and confirmed Partner ID / requested networks:
+- Project / fixed backend partner ID (`global`) / submitted Affiliate ID or none / requested networks:
 - Permanent source folder / upstream repository and exact commit / local changes:
 - Tool versions and paths:
 - Branding: name / logo or text-only / dark or light / primary color:
@@ -21,7 +21,7 @@ Replace descriptions with actual values; record configured status, never secrets
 - Original/copied asset paths / preview reviewed / accepted or review delegated:
 - Supplied website branding source / authorized asset provenance / inferred colors and chosen app name:
 - Specifically delegated choices/approvals; review decisions still reserved:
-- Requested ID preserved / real discovery result / coming-soon or active state:
+- Global discovery result / coming-soon or active state / affiliate configuration status:
 - Requested versus discovered active networks / RPC defaults reused or requested custom integration / read-only probe and browser evidence / pending-approval limitations (no credential-bearing URLs):
 - Hosting preference: supplied provider / default Netlify / self-hosting / build handoff due to access blocker:
 - Requested address or name / accepted or generated name / provider-confirmed availability (pending or not applicable for a build-only handoff):
@@ -46,7 +46,7 @@ Replace descriptions with actual values; record configured status, never secrets
 - Published-address callback: contract reference / not configured, blocked, pending, confirmed or failed / timestamp and non-sensitive acknowledgement (no credentials):
 - Creator handoff: four status results / stable address / exactly one next action:
 - Coming-soon toast / read-only actions (empty discovery), or Retry error: observed result:
-- Trading activation: active/verified or pending + assignment/discovery/network/origin tasks:
+- Trading activation: active/verified or pending + discovery/network/origin tasks:
 - Real activation contact/tracking link: actual value, or activation contact not provided:
 - Private backup path and date:
 

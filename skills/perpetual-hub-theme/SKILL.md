@@ -70,7 +70,7 @@ restyle. `ThemeColors` and `PartnerConfig` in `src/config/partners/types.ts` def
 the contract. Keep public partner configuration in `src/config/partners` and
 assets in `public/`; do not turn skill files into another configuration source.
 
-`VITE_PARTNER` is the backend identity, not a theme selector.
+The backend identity is always `global`, independently of the appearance.
 `createPartnerConfig(id)` combines it with the single appearance. Chain discovery
 supplies chains only. A visual change does not require changing identity,
 contracts, collateral, API/WS endpoints, WalletConnect ID or signing/account/order
@@ -115,9 +115,10 @@ npm run lint
 npm run build
 ```
 
-Supply required `VITE_PARTNER` through the local build environment; the current
-temporary chain fixture uses `global`. Optional
-`VITE_WALLETCONNECT_PROJECT_ID` is documented in `.env.example`. API/WS URLs remain
+The current temporary chain fixture uses the fixed `global` identity.
+`VITE_AFFILIATE_ID` and the optional `VITE_WALLETCONNECT_PROJECT_ID` are documented
+in `.env.example`. Preserve the submitted Affiliate ID when previewing a Portal launch.
+A standalone theme preview can use a blank value. API/WS URLs remain
 fixed source constants, and Binance market data always uses mainnet without an
 environment selector. Local Vite development always uses the proxy and has no
 proxy toggle. Do not add browser-network mocks to make verification pass.
