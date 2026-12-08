@@ -13,7 +13,7 @@ Replace descriptions with actual values; record configured status, never secrets
 
 ```markdown
 # Deployment
-- Project / fixed backend partner ID (`global`) / submitted Affiliate ID or none / requested networks:
+- Project / fixed backend partner ID (`global`) / submitted DEX ID or none / requested networks:
 - Permanent source folder / upstream repository and exact commit / local changes:
 - Tool versions and paths:
 - Branding: name / logo or text-only / dark or light / primary color:

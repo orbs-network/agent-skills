@@ -57,7 +57,7 @@ New Portal integrations use the `global` partner on the selected network. The ta
 | GET | `/api/v1/markets` | Market catalogue and execution filters (array) |
 | GET | `/api/v1/risk-config` | Leverage, MM brackets, fee tiers |
 | POST | `/api/v1/auth/login` | Register/replace session key |
-| GET | `/api/v1/referrals/check/{code}?partnerId={partnerId}` | Check Affiliate ID registration |
+| GET | `/api/v1/referrals/check/{code}?partnerId={partnerId}` | Check DEX ID registration |
 | GET | `/api/v1/referrals/user/{address}?partnerId={partnerId}` | Read the account wallet’s existing link |
 | POST | `/api/v1/referrals/link` | Permanently link a consenting account wallet to a registered code |
 | GET | `/api/v1/prices` | Cached mark prices |
@@ -84,7 +84,7 @@ Deposits are on-chain only; there is no REST deposit endpoint.
 
 Use the lane headers from §1 on all three requests. For new Portal setups,
 `partnerId` in the query, body and signed message is `global`. Normalize the
-submitted Affiliate ID by trimming and uppercasing it. Valid codes match
+submitted DEX ID by trimming and uppercasing it. Valid codes match
 `^[A-Z0-9_-]{1,30}$`.
 
 1. Check the normalized code on the selected lane. For example,

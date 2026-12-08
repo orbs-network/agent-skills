@@ -116,8 +116,8 @@ npm run build
 ```
 
 The current temporary chain fixture uses the fixed `global` identity.
-`VITE_AFFILIATE_ID` and the optional `VITE_WALLETCONNECT_PROJECT_ID` are documented
-in `.env.example`. Preserve the submitted Affiliate ID when previewing a Portal launch.
+`VITE_DEX_ID` and the optional `VITE_WALLETCONNECT_PROJECT_ID` are documented
+in `.env.example`. Preserve the submitted DEX ID when previewing a Portal launch.
 A standalone theme preview can use a blank value. API/WS URLs remain
 fixed source constants, and Binance market data always uses mainnet without an
 environment selector. Local Vite development always uses the proxy and has no

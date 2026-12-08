@@ -34,7 +34,7 @@ examples; this procedure has not been tested against a live partner account.
    vercel deploy --prebuilt --prod --scope <verified-scope>
    ```
 
-   Verify the project ID before each upload. Use the same `VITE_AFFILIATE_ID`
+   Verify the project ID before each upload. Use the same `VITE_DEX_ID`
    as the local build and preserve branding and WalletConnect status in preview and
    production. Check environment precedence without dumping values. Do not let pulled settings introduce a
    different tenant or turn a blank optional ID into another app's ID. Export

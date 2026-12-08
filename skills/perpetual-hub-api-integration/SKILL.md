@@ -1,6 +1,6 @@
 ---
 name: perpetual-hub-api-integration
-description: Build or review an integration with the Perpetual Hub (Orbs Perps) partner API — REST endpoints, partner-chain routing, Affiliate ID referral linking, EIP-712 signing and session keys, market/limit/bracket/replacement/cancel orders, leverage, on-chain collateral deposits, withdrawals, account history, WebSocket streams, exact numeric scales, and retry/reconciliation rules. Use when writing code that calls the perps API, signs its payloads, converts its amounts or prices, or handles its streams and errors, with no Perpetual Hub SDK.
+description: Build or review an integration with the Perpetual Hub (Orbs Perps) partner API — REST endpoints, partner-chain routing, DEX ID referral linking, EIP-712 signing and session keys, market/limit/bracket/replacement/cancel orders, leverage, on-chain collateral deposits, withdrawals, account history, WebSocket streams, exact numeric scales, and retry/reconciliation rules. Use when writing code that calls the perps API, signs its payloads, converts its amounts or prices, or handles its streams and errors, with no Perpetual Hub SDK.
 ---
 
 # Perpetual Hub perps API integration
@@ -31,9 +31,9 @@ signing. Preserve the confirmed lane for legacy integrations. Verify the
 selected network, contracts and assets with read-only config and markets
 requests. Use fixtures while activation is pending.
 
-### Send the Affiliate ID
+### Send the DEX ID
 
-Use the exact submitted Affiliate ID from the Portal brief as the referral
+Use the exact submitted DEX ID from the Portal brief as the referral
 code. Keep it separate from the DEX display name and the backend partner ID.
 Send it in the referral check and as `code` in the wallet-signed referral link.
 Order bodies, order signatures and lane headers retain their usual fields.

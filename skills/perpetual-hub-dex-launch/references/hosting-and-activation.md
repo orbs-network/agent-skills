@@ -156,7 +156,7 @@ wallet connection buttons are hidden. Market/configuration failures show a
 separate connection message and failed-panel Retry controls, not endless loading. Explain this as an
 expected pending-activation state, not as a setup error or a missing WalletConnect
 ID. This happens automatically for local and built/hosted
-sites; use `npm run dev` for branding review with the configured affiliate ID.
+sites; use `npm run dev` for branding review with the configured DEX ID.
 Verify the coming-soon state for an empty response or Retry for connection or
 validation errors.
 Record account/wallet/trading checks as blocked instead of claiming activation.
