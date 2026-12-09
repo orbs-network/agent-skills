@@ -18,6 +18,9 @@ This repository contains shared workflow guidance and the product launch, theme,
 | [workspace-setup](skills/workspace-setup/SKILL.md) | Prepare the workspace |
 | [hosting-selection](skills/hosting-selection/SKILL.md) | Choose compatible hosting and configure Netlify |
 | [walletconnect-setup](skills/walletconnect-setup/SKILL.md) | Configure or hand off wallet pairing |
+| [code-review](skills/code-review/SKILL.md) | Audit a repository and report prioritized findings with supporting evidence |
+| [product-ux-review](skills/product-ux-review/SKILL.md) | Review product strategy, user journeys, interface design, and accessibility, then prioritize improvements |
+| [e2e-test-and-fix](skills/e2e-test-and-fix/SKILL.md) | Test user journeys in a browser, fix reproducible bugs, and add regression coverage |
 
 Product-specific launch and theme skills cover different applications. Provider and wallet fallback references retain application-specific requirements and provide continuity when the shared guidance is unavailable.
 

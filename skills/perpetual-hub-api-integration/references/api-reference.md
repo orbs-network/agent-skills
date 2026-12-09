@@ -1,7 +1,7 @@
 # Perps API reference (condensed)
 
 Condensed from the partner integration guide (API v1, guide updated
-16 November 2026). The guide is the source of truth: `content/perps-api.md` in
+3 December 2026). The guide is the source of truth: `content/perps-api.md` in
 the `spot-integration-docs` repository, published at
 `https://spot-integration-docs.vercel.app/perps/api` (raw Markdown at
 `/perps/api.md`). Update this file whenever the guide changes. Example values

@@ -29,14 +29,14 @@ Collect from the brief, asking only for what is missing and necessary:
 | Value | Variable | If missing |
 | --- | --- | --- |
 | App name, logo, light/dark default, primary color | `APP_*` (see spot-theme) | Ask once; offer text-only branding; choose reversible defaults if the user delegated design |
-| Spot partner ID | `NEXT_PARTNER` | Use the one supplied by the Portal; otherwise `external`. Don't ask about activation as a routine setup question; clarify or report uncertainty when it matters to the handoff |
+| Spot partner ID | `NEXT_PARTNER` | Use the submitted workspace ID for publication. A pre-payment ID can change; preview locally and reconcile it before publishing, keeping the checkout and APP_ID stable. Outside a Portal launch use the confirmed ID or `external`. Don't ask about activation as a routine setup question; clarify or report uncertainty when it matters to the handoff |
 | Stable app ID | `APP_ID` | Use the supplied deployment ID, or derive a unique, non-`orbs` camelCase ID from the app name with an `App` suffix; ensure it differs from `NEXT_PARTNER` |
 | Chains and RPC | App defaults; optional `RPC_URLS` or `RPC_URL` overrides | Use the app’s default RPC endpoints unless the user requests an override. Determine intended networks from the brief and app configuration |
 | WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Without it, injected wallets and Safe still work; explain setup at handoff |
 
 ### Networks and RPC
 
-- Infer intended networks from the brief, existing partner settings and the app's supported networks. If they cannot be determined and the choice matters, ask which networks customers should trade on.
+- Compare workspace networks with SPOT_CHAINS in lib/consts.ts. Report chains outside the template trade forms separately from partner activation. Infer intended networks from the brief, existing partner settings and the app's supported networks. If they cannot be determined and the choice matters, ask which networks customers should trade on.
 - The app's default RPC endpoints require no partner account or RPC configuration. Verify their availability and network identity using the current README's checks; report failures or rate limits without claiming a paid provider is required. If the user chooses custom endpoints, follow the README's network selection rules and keep credentials server-side. Public defaults can see users' IP and wallet addresses and may throttle or become unavailable; report relevant limitations at handoff.
 
 ## 2. Configure
@@ -53,7 +53,7 @@ Set `NEXT_PUBLIC_DEVELOPER_TOOLS=false` in the local and hosting build environme
 ## 4. Preview and validate
 
 1. For an isolated design review, run `SPOT_BRAND_PREVIEW=true yarn dev` and open the home page. Verify the configured name, logo and theme at desktop and mobile widths. This local view shows branded swap panels with wallets and live quotes disabled. Before asking for design approval, open the live preview in the user-visible app window and share a clickable local URL that the user can open in a browser. Keep the server running while they review. If either view or link cannot be made accessible, explain the limitation and resolve it before requesting approval; do not claim the user saw it. Show revisions in the window and provide their browser link again. If the request ends at a branding preview, report what was reviewed and stop.
-2. For the full app, use the default RPC configuration or the user’s requested override and restart without preview mode. Run `yarn typecheck`, `yarn lint` and `yarn build`. Check branding, metadata, light/dark themes, swap and advanced-order forms, history, menus and the wallet dialog using read-only interactions.
+2. For the full app, use the default RPC configuration or the user’s requested override and restart without preview mode. Run `yarn typecheck`, `yarn lint` and `yarn build`, followed by `yarn audit --groups dependencies`. Check branding, metadata, light/dark themes, swap and advanced-order forms, history, menus and the wallet dialog using read-only interactions.
 3. Compare the configured interface with the unmodified reference at the same sizes and themes using the reference URL from the README or a temporary detached worktree. Keep the partner checkout on its current branch. Report any checks blocked by missing access.
 4. Respect requested design review and publication approval. An instruction to finalize the design alone authorizes design completion only. If publication was already authorized, proceed after the required checks and approvals.
 
@@ -61,7 +61,7 @@ Set `NEXT_PUBLIC_DEVELOPER_TOOLS=false` in the local and hosting build environme
 
 Follow shared hosting selection after the requested design review and publication approval. Supply the Next.js deployment requirements below when evaluating each provider.
 
-For every host, confirm the installed Next.js version, server route support, build/runtime environment, account plan and current commercial-use terms. Use supported framework-aware builds, never a static export or SPA fallback. Confirm the intended source, configured partner, supported networks, server-only secrets, API input and method restrictions, and shared rate limiting. Verify the draft before production and the stable URL afterward. Preserve existing project linkage and record any available rollback path. Do not request paid changes without authorization. Git-connected deployment is optional and requires explicit authorization for commits and pushes.
+For every host, confirm the installed Next.js version, server route support, build/runtime environment, account plan and current commercial-use terms. Use supported framework-aware builds, never a static export or SPA fallback. Set NEXT_PUBLIC_APP_URL to the verified site origin for wallet metadata and rebuild with the final value. Confirm the intended source, configured partner, supported networks, server-only secrets, API input and method restrictions, and shared rate limiting. Verify the draft before production and the stable URL afterward. Preserve existing project linkage and record any available rollback path. Do not request paid changes without authorization. Git-connected deployment is optional and requires explicit authorization for commits and pushes.
 
 For Vercel, use the existing `vercel.json` where suitable and check [current Vercel terms](https://vercel.com/legal/terms) and [CLI guidance](https://vercel.com/docs/projects/deploy-from-cli); Hobby is restricted to personal, non-commercial use. For Cloudflare or another host, check its current official Next.js adapter and route-handler compatibility before choosing it. Do not claim a provider workflow is verified until the actual deployment checks pass.
 

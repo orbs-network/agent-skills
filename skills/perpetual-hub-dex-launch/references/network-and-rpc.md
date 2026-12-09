@@ -13,7 +13,7 @@ when relevant: “You don't need to bring an RPC service. I'll check the public
 connections included with the app.” Public services may have rate or traffic
 limits; do not promise production capacity from a successful probe.
 
-Use active network IDs from authoritative partner discovery, not invented
+The stock checkout serves a bundled global Arbitrum One registry. Identify requested chains absent from that registry and record the template limitation. Verify actual lane availability independently. Use active network IDs from authoritative partner discovery, not invented
 contracts or a network picker the creator must configure. Requested networks
 in a brief are activation requests, not enabled trading lanes. With pending
 approval, read-only display metadata uses zero contract/collateral addresses
