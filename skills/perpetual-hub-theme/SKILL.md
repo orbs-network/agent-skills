@@ -19,7 +19,7 @@ Reuse choices, assets and delegation already supplied. If the partner supplies
 their company website as a branding source, inspect its public logo, name and
 visual language first; see [branding-assets.md](references/branding-assets.md#branding-from-a-supplied-website).
 Reuse clearly authorized assets and identify inferred colors as approximate.
-Ask one concise question for missing branding: a logo attachment or text-only choice, dark/light preference, primary color and app name. Accept color names, natural language and optional hex codes. Reuse supplied or delegated choices and do not repeat launch intake. Identify colors inferred from a logo as approximate. Do not ask for individual
+Ask one concise question for missing branding: a logo attachment or text-only choice, dark/light preference, primary color and app name. Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates. Apply the chosen asset to the partner favicon and check the browser tab. For a new brand that skips it, clear any previous brand’s icon as described in the branding assets reference. Accept color names, natural language and optional hex codes. Reuse supplied or delegated choices and do not repeat launch intake. Identify colors inferred from a logo as approximate. Do not ask for individual
 theme tokens or insist on colors before showing a preview. Never invent or
 substitute the backend partner ID. Preserve existing fonts and component styles
 unless the requested customization calls for changing them.

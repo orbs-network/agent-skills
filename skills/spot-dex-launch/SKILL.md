@@ -34,6 +34,8 @@ Collect from the brief, asking only for what is missing and necessary:
 | Chains and RPC | App defaults; optional `RPC_URLS` or `RPC_URL` overrides | Use the app’s default RPC endpoints unless the user requests an override. Determine intended networks from the brief and app configuration |
 | WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Reuse the partner’s existing ID or offer the pairing choice below during setup. |
 
+Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates.
+
 For a new Spot site, ask once during setup if the partner has not supplied an ID or already made a choice: “Would you like people to connect mobile wallets by scanning a QR code? You can provide your WalletConnect project ID, get help creating one, or skip this. Browser wallets and Safe work either way.”
 
 If they provide a public project ID, configure it as `NEXT_PUBLIC_PROJECT_ID`. If they want help creating one, follow [WalletConnect setup](#walletconnect-setup) and guide them through creating their own Reown project and finding its public ID. If they skip or leave the question unanswered, continue the launch with pairing deferred. Preserve an existing partner-owned ID on updates.

@@ -55,7 +55,7 @@ then choose its website address and publish it.”
 
 Keep questions in this order, asking only for missing, undelegated choices:
 
-1. **Branding:** ask once for missing logo or text-only choice, app name, dark/light preference and primary color. Offer sensible defaults.
+1. **Branding:** ask once for missing logo or text-only choice, app name, dark/light preference and primary color. Include the favicon choice below. Offer sensible defaults.
 2. **Preview:** show the actual branded app, explain any coming-soon notice,
    and allow adjustments. Apply changes until accepted or finalization is delegated.
 3. **Hosting and website address:** only after design review, respect the supplied
@@ -231,7 +231,7 @@ changes. Follow the
 [`perpetual-hub-theme` skill](../perpetual-hub-theme/SKILL.md) for palette generation,
 assets, contrast checks and local preview mechanics.
 
-1. **Collect missing branding together.** Reuse supplied assets or clearly authorized public branding. Ask one concise question for any missing logo, light/dark preference, primary color and app name. Invite the user to attach a logo in chat or choose text-only branding; accept color names and natural language. Do not repeat supplied or delegated choices. Image-derived colors are approximate.
+1. **Collect missing branding together.** Reuse supplied assets or clearly authorized public branding. Ask one concise question for any missing logo, light/dark preference, primary color and app name. Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates. Invite the user to attach a logo in chat or choose text-only branding; accept color names and natural language. Do not repeat supplied or delegated choices. Image-derived colors are approximate.
 2. Inspect supplied assets and apply the answers, or sensible defaults when the user delegates. Do not make logo intake a prerequisite for discussing colors.
 3. If colors are omitted or delegated, take a suitable primary color from the
    supplied logo/website, identifying it as approximate, or use `#6675f7`. Use the chosen

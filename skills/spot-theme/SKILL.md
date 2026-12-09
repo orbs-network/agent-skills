@@ -9,6 +9,8 @@ Read the white-label section of `README.md`, `.env.example`, and `lib/partners/t
 
 Preserve the reference app's layout, spacing, typography, responsive behavior, and components. Change only branding (name, logo, colors, and related metadata) unless the user explicitly requests another UI change. The chosen app and Spot partner IDs must not change the layout.
 
+Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates. Use the selected asset for `APP_ICON_URL`. When skipped, retain the current partner icon or the generic custom-brand fallback.
+
 ## Apply identity and palette
 
 Put partner assets in `public/` and configure the ignored `.env.local`, preserving unrelated entries. The example env file is intentionally minimal; add optional brand and theme variables to `.env.local` as needed. Use `APP_ID`, `APP_NAME`, `APP_WORDMARK`, `APP_LOGO_URL`, `APP_LOGO_ALT`, `APP_ICON_URL`, `APP_APPLE_ICON_URL`, `APP_TITLE`, `APP_DESCRIPTION`, and `APP_TRADING_LABEL` as appropriate. Set a stable non-`orbs` `APP_ID` to identify the deployment. The reference layout is independent of app and Spot partner IDs. With a custom brand and no image, navigation uses text and a generic icon; provide actual partner icons when available. Check image proportions and avoid duplicating a wordmark already in the logo.
