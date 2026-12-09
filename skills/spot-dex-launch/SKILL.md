@@ -32,7 +32,11 @@ Collect from the brief, asking only for what is missing and necessary:
 | Spot partner ID | `NEXT_PARTNER` | Use the submitted workspace ID for publication. A pre-payment ID can change; preview locally and reconcile it before publishing, keeping the checkout and APP_ID stable. Outside a Portal launch use the confirmed ID or `external`. Don't ask about activation as a routine setup question; clarify or report uncertainty when it matters to the handoff |
 | Stable app ID | `APP_ID` | Use the supplied deployment ID, or derive a unique, non-`orbs` camelCase ID from the app name with an `App` suffix; ensure it differs from `NEXT_PARTNER` |
 | Chains and RPC | App defaults; optional `RPC_URLS` or `RPC_URL` overrides | Use the app’s default RPC endpoints unless the user requests an override. Determine intended networks from the brief and app configuration |
-| WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Without it, injected wallets and Safe still work; explain setup at handoff |
+| WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Reuse the partner’s existing ID or offer the pairing choice below during setup. |
+
+For a new Spot site, ask once during setup if the partner has not supplied an ID or already made a choice: “Would you like people to connect mobile wallets by scanning a QR code? You can provide your WalletConnect project ID, get help creating one, or skip this. Browser wallets and Safe work either way.”
+
+If they provide a public project ID, configure it as `NEXT_PUBLIC_PROJECT_ID`. If they want help creating one, follow [WalletConnect setup](#walletconnect-setup) and guide them through creating their own Reown project and finding its public ID. If they skip or leave the question unanswered, continue the launch with pairing deferred. Preserve an existing partner-owned ID on updates.
 
 ### Networks and RPC
 
@@ -85,7 +89,7 @@ Tell the user, briefly:
 
 - the production URL (only once verified), or what is pending;
 - what was confirmed about trading activation for `NEXT_PARTNER` and each chain, and what was not;
-- optional next steps, including WalletConnect and a custom domain, with an offer to help configure them;
+- optional next steps, including a custom domain and any WalletConnect work the partner requested;
 - to return to the Partner Portal if they started there.
 
 ## Later updates
