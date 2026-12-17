@@ -29,8 +29,9 @@ Collect from the brief, asking only for what is missing and necessary:
 | Value | Variable | If missing |
 | --- | --- | --- |
 | App name, logo, light/dark default, primary color | `APP_*` (see spot-theme) | Ask once; offer text-only branding; choose reversible defaults if the user delegated design |
-| Spot partner ID | `NEXT_PARTNER` | Use the submitted workspace ID for publication. A pre-payment ID can change; preview locally and reconcile it before publishing, keeping the checkout and APP_ID stable. Outside a Portal launch use the confirmed ID or `external`. Don't ask about activation as a routine setup question; clarify or report uncertainty when it matters to the handoff |
-| Stable app ID | `APP_ID` | Use the supplied deployment ID, or derive a unique, non-`orbs` camelCase ID from the app name with an `App` suffix; ensure it differs from `NEXT_PARTNER` |
+| Spot API partner | `NEXT_PARTNER` | Always set `NEXT_PARTNER=launch` for a DEX launch, including local previews and hosting builds. |
+| DEX ID | `NEXT_SETUP` | Copy the submitted DEX ID from the brief. The app passes it as the SDK's `setup` option. If the ID is pending, preview locally and confirm the submitted value before publishing. |
+| Stable app ID | `APP_ID` | Use the supplied deployment ID, or derive a unique, non-`orbs` camelCase ID from the app name with an `App` suffix. Keep it stable if the DEX ID changes before publication. |
 | Chains and RPC | App defaults; optional `RPC_URLS` or `RPC_URL` overrides | Use the app’s default RPC endpoints unless the user requests an override. Determine intended networks from the brief and app configuration |
 | WalletConnect project | `NEXT_PUBLIC_PROJECT_ID` | Optional. Reuse the partner’s existing ID or offer the pairing choice below during setup. |
 
@@ -50,7 +51,7 @@ If they provide a public project ID, configure it as `NEXT_PUBLIC_PROJECT_ID`. I
 1. Use the Node version in `.nvmrc` and the versions documented in `README.md`; run `yarn install --frozen-lockfile`.
 2. Put assets in `public/` and reference them with root-relative paths (`/brand/logo.svg`).
 3. Write partner values, including custom RPC endpoints only if requested, into the ignored `.env.local`, keeping unrelated entries. Map chain-specific endpoints to `RPC_URLS`, or use `RPC_URL` for a chain-aware gateway. Apply branding with the spot-theme skill. Do not print secret values or expose them in command output.
-4. Remember that `NEXT_PARTNER`, `NEXT_PUBLIC_*`, branding and the RPC network list are fixed at build time: restart `yarn dev` and rebuild after changes.
+4. Remember that `NEXT_PARTNER`, `NEXT_SETUP`, `NEXT_PUBLIC_*`, branding and the RPC network list are fixed at build time: restart `yarn dev` and rebuild after changes.
 
 ## 3. Configure the partner build
 
@@ -67,7 +68,7 @@ Set `NEXT_PUBLIC_DEVELOPER_TOOLS=false` in the local and hosting build environme
 
 Follow shared hosting selection after the requested design review and publication approval. Supply the Next.js deployment requirements below when evaluating each provider.
 
-For every host, confirm the installed Next.js version, server route support, build/runtime environment, account plan and current commercial-use terms. Use supported framework-aware builds, never a static export or SPA fallback. Set NEXT_PUBLIC_APP_URL to the verified site origin for wallet metadata and rebuild with the final value. Confirm the intended source, configured partner, supported networks, server-only secrets, API input and method restrictions, and shared rate limiting. Verify the draft before production and the stable URL afterward. Preserve existing project linkage and record any available rollback path. Do not request paid changes without authorization. Git-connected deployment is optional and requires explicit authorization for commits and pushes.
+For every host, confirm the installed Next.js version, server route support, build/runtime environment, account plan and current commercial-use terms. Use supported framework-aware builds, never a static export or SPA fallback. Set NEXT_PUBLIC_APP_URL to the verified site origin for wallet metadata and rebuild with the final value. Confirm the intended source, `NEXT_PARTNER=launch`, submitted DEX ID in `NEXT_SETUP`, supported networks, server-only secrets, API input and method restrictions, and shared rate limiting. Verify the draft before production and the stable URL afterward. Preserve existing project linkage and record any available rollback path. Do not request paid changes without authorization. Git-connected deployment is optional and requires explicit authorization for commits and pushes.
 
 For Vercel, use the existing `vercel.json` where suitable and check [current Vercel terms](https://vercel.com/legal/terms) and [CLI guidance](https://vercel.com/docs/projects/deploy-from-cli); Hobby is restricted to personal, non-commercial use. For Cloudflare or another host, check its current official Next.js adapter and route-handler compatibility before choosing it. Do not claim a provider workflow is verified until the actual deployment checks pass.
 
@@ -81,16 +82,16 @@ When configuring or handing off WalletConnect, load the WalletConnect skill from
 
 ## 6. Verify
 
-On the draft and then the production URL: HTTPS, branding, metadata and assets, desktop and mobile, light and dark, keyboard access, direct loads and refreshes of routes, and console/network errors. Check that unsupported RPC methods, networks and malformed inputs are rejected without forwarding, and shared limits are enforced; make read-only requests to the server routes for each enabled chain, then check quotes and the wallet dialog. Confirm the partner build disables the developer routes and query overrides. If WalletConnect is configured, the exact production origin must be allowed in its dashboard; test pairing separately. Do not sign, approve, send or trade without explicit authorization. Report unverified checks as unverified.
+On the draft and then the production URL: HTTPS, branding, metadata and assets, desktop and mobile, light and dark, keyboard access, direct loads and refreshes of routes, and console/network errors. Check that unsupported RPC methods, networks and malformed inputs are rejected without forwarding, and shared limits are enforced; make read-only requests to the server routes for each enabled chain, then check quotes and the wallet dialog. Verify that a quote requests `partner=launch` and that account history for the configured DEX uses `exchange=launch` and `setupId` equal to the submitted DEX ID. Confirm the partner build disables the developer routes and query overrides. If WalletConnect is configured, the exact production origin must be allowed in its dashboard; test pairing separately. Do not sign, approve, send or trade without explicit authorization. Report unverified checks as unverified.
 
 ## 7. Record and hand off
 
-Create or update the ignored `DEPLOYMENT.md` (also after a blocked launch) with: app name, `APP_ID`, `NEXT_PARTNER`, source folder and upstream revision, asset paths, provider/account/team and site ID, draft and production URLs, pricing source and check date, environment variable names with configured/blank status (never values), rate-limit status, checks performed, and outstanding hosting or activation work. End it with a short update prompt naming the folder, this skill, the record and the site.
+Create or update the ignored `DEPLOYMENT.md` (also after a blocked launch) with: app name, `APP_ID`, `NEXT_PARTNER=launch`, submitted DEX ID (`NEXT_SETUP`), source folder and upstream revision, asset paths, provider/account/team and site ID, draft and production URLs, pricing source and check date, environment variable names with configured/blank status (never values), rate-limit status, checks performed, and outstanding hosting or activation work. End it with a short update prompt naming the folder, this skill, the record and the site.
 
 Tell the user, briefly:
 
 - the production URL (only once verified), or what is pending;
-- what was confirmed about trading activation for `NEXT_PARTNER` and each chain, and what was not;
+- what was confirmed about trading activation for this DEX ID and each requested chain, and what was not;
 - optional next steps, including a custom domain and any WalletConnect work the partner requested;
 - to return to the Partner Portal if they started there.
 
