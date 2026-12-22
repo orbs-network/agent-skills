@@ -32,7 +32,7 @@ Product-specific launch and theme skills cover different applications. Provider 
 | `perpetual-hub-frontend` and `orbs-spot` | Product implementation, runtime configuration, branding preview and deployment behavior |
 | `spot-ui` | Version-matched swap, advanced-order and migration skills bundled with the SDK |
 | `spot-integration-docs` | Perps API guide; keep the shared skill reference in sync with guide changes |
-| `partner-portal` | User intent, submitted setup values and links to the owning product instructions |
+| `partner-portal` | User intent, submitted platform values and links to the owning product instructions |
 
 Change shared behavior once here. Check compatibility with each product when shared guidance changes. Product-specific procedures live here; SDK integration skills and examples ship with the SDK.
 

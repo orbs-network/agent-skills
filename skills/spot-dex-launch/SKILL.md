@@ -43,7 +43,7 @@ If they provide a public project ID, configure it as `NEXT_PUBLIC_PROJECT_ID`. I
 
 ### Networks and RPC
 
-- Compare workspace networks with SPOT_CHAINS in lib/consts.ts. Report chains outside the template trade forms separately from partner activation. Infer intended networks from the brief, existing partner settings and the app's supported networks. If they cannot be determined and the choice matters, ask which networks customers should trade on.
+- Compare the platform’s networks with SPOT_CHAINS in lib/consts.ts. Report chains outside the template trade forms separately from partner activation. Infer intended networks from the brief, existing partner settings and the app's supported networks. If they cannot be determined and the choice matters, ask which networks customers should trade on.
 - The app's default RPC endpoints require no partner account or RPC configuration. Verify their availability and network identity using the current README's checks; report failures or rate limits without claiming a paid provider is required. If the user chooses custom endpoints, follow the README's network selection rules and keep credentials server-side. Public defaults can see users' IP and wallet addresses and may throttle or become unavailable; report relevant limitations at handoff.
 
 ## 2. Configure
@@ -58,6 +58,8 @@ If they provide a public project ID, configure it as `NEXT_PUBLIC_PROJECT_ID`. I
 Set `NEXT_PUBLIC_DEVELOPER_TOOLS=false` in the local and hosting build environments. Keep the reference tools in source. Verify that the playground and inspector return 404 and that debug, partner and API query parameters cannot select a different partner or backend. Preserve existing pending-order lookup and recovery.
 
 ## 4. Preview and validate
+
+For a Partner Portal launch, display the operator’s exact legal name as plain text in a visible footer at the bottom of the trading page. Use the name from the brief. If it is missing, ask the partner before publishing. Never infer it from the DEX name. Verify the footer in the preview on desktop and mobile.
 
 1. For an isolated design review, run `SPOT_BRAND_PREVIEW=true yarn dev` and open the home page. Verify the configured name, logo and theme at desktop and mobile widths. This local view shows branded swap panels with wallets and live quotes disabled. Before asking for design approval, open the live preview in the user-visible app window and share a clickable local URL that the user can open in a browser. Keep the server running while they review. If either view or link cannot be made accessible, explain the limitation and resolve it before requesting approval; do not claim the user saw it. Show revisions in the window and provide their browser link again. If the request ends at a branding preview, report what was reviewed and stop.
 2. For the full app, use the default RPC configuration or the user’s requested override and restart without preview mode. Run `yarn typecheck`, `yarn lint` and `yarn build`, followed by `yarn audit --groups dependencies`. Check branding, metadata, light/dark themes, swap and advanced-order forms, history, menus and the wallet dialog using read-only interactions.
