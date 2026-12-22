@@ -1,7 +1,7 @@
 # Perps API reference (condensed)
 
 Condensed from the partner integration guide (API v1, guide updated
-3 December 2026). The guide is the source of truth: `content/perps-api.md` in
+13 December 2026). The guide is the source of truth: `content/perps-api.md` in
 the `spot-integration-docs` repository, published at
 `https://spot-integration-docs.vercel.app/perps/api` (raw Markdown at
 `/perps/api.md`). Update this file whenever the guide changes. Example values
@@ -24,7 +24,7 @@ are illustrative. The affiliate flow below also reflects the referral API and th
 
 ## 1. Connection and routing
 
-New Portal integrations use the `global` partner on the selected network. The table shows the production Arbitrum One configuration. Confirm the chain and contracts for the requested network.
+This reference covers the v1 router on `perpetual-hub/main` at `b4deb4e25`. New Portal integrations use the `global` partner on the selected network. Legacy platforms retain the confirmed lane for REST, signing and WebSocket subscriptions. The table shows the production Arbitrum One configuration. Confirm the chain and contracts for the requested network.
 
 | Value | Global |
 | --- | --- |
@@ -41,7 +41,7 @@ New Portal integrations use the `global` partner on the selected network. The ta
 - Keep verifying contract and deposit contract as separate config names even
   when equal.
 - Send matching `X-Partner-ID`, `X-Chain-ID` and `X-Partner-Chain-Key`
-  headers. A Portal setup on Arbitrum One sends `global`, `42161` and
+  headers. A platform registered through the Portal on Arbitrum One sends `global`, `42161` and
   `global:42161`, respectively. JSON writes also send `Content-Type: application/json`. No API key or bearer token:
   writes are authorized by body signatures.
 - Backend REST needs no Origin/CORS. Browser REST needs the app origin
@@ -56,9 +56,12 @@ New Portal integrations use the `global` partner on the selected network. The ta
 | GET | `/api/v1/config` | Chain, deposit contract, collateral token |
 | GET | `/api/v1/markets` | Market catalogue and execution filters (array) |
 | GET | `/api/v1/risk-config` | Leverage, MM brackets, fee tiers |
+| GET | `/api/v1/partner-registry` | Discover lanes, including disabled lanes. Optional filters: `partner`, `chainId`. |
+| GET | `/api/v1/risk-caps/usage` | Read lane-wide exposure, effective caps and bracket headroom. |
 | POST | `/api/v1/auth/login` | Register/replace session key |
 | GET | `/api/v1/referrals/check/{code}?partnerId={partnerId}` | Check DEX ID registration |
 | GET | `/api/v1/referrals/user/{address}?partnerId={partnerId}` | Read the account wallet’s existing link |
+| GET | `/api/v1/referrals/fees/{code}?partnerId={partnerId}&fromMs={start}&toMs={end}` | Read attributed trades, volume and fees for a time window. |
 | POST | `/api/v1/referrals/link` | Permanently link a consenting account wallet to a registered code |
 | GET | `/api/v1/prices` | Cached mark prices |
 | GET | `/api/v1/market-data` | Display prices, 24h stats, funding |
@@ -82,7 +85,7 @@ Deposits are on-chain only; there is no REST deposit endpoint.
 
 ### Affiliate referrals
 
-Use the lane headers from §1 on all three requests. For new Portal setups,
+Use the lane headers from §1 on all three requests. For new platforms registered through the Portal,
 `partnerId` in the query, body and signed message is `global`. Normalize the
 submitted DEX ID by trimming and uppercasing it. Valid codes match
 `^[A-Z0-9_-]{1,30}$`.
@@ -104,7 +107,11 @@ submitted DEX ID by trimming and uppercasing it. Valid codes match
    After a timeout or `409 REFERRAL_LINK_EXISTS`, reread the wallet summary.
    Count attribution as confirmed only when the stored code matches.
 
+**Referral fees.** `GET /api/v1/referrals/fees/{code}` takes the lane’s backend `partnerId` and Unix-ms window `[fromMs,toMs)`. Only post-link trades count. Check `valid` even on HTTP 200. Read `totals` and per-wallet `users`; volume, fees and any registered `subpartnerFee` are integer strings at 1e6. The latter reports accrued attribution, not a payout. A mismatched partner returns `400 REFERRAL_FEES_LANE_MISMATCH`. For registered subpartners use the onboarding-issued `SP-` code (24 hex characters after the prefix).
+
 ## 3. Market discovery and filters
+
+`GET /api/v1/partner-registry` ignores routing headers and includes disabled lanes. Optional filters `partner` (lowercase backend ID) and `chainId` (canonical positive decimal) intersect. Repeating or malforming either returns `400 INVALID_PARTNER_REGISTRY_QUERY`. Distinguish an empty `lanes` array from `503 PARTNER_REGISTRY_UNAVAILABLE`. Verify displayed addresses against trusted onboarding and chain data.
 
 `GET /api/v1/markets` returns an array:
 
@@ -326,6 +333,8 @@ unknown code = "temporarily held back". Codes: `WAITING_FOR_BOOK`,
   `{ symbol, leverage, stateRoot?, sequenceNumber? }`. May be rejected for margin.
   Confirm via account `leveragePreferences`. No `requestId`.
 
+Optional `risk-config.riskCaps` defines `maxTotalOpenNotional`, `defaultSymbolCaps` and per-symbol overrides. A symbol override replaces the entire default entry. All notionals use integer strings at 1e6. `GET /api/v1/risk-caps/usage` takes lane headers and no query parameters. Compare `totalOpenNotional` and each symbol’s `openNotional` (positions plus pending non-reducing opens) with their caps. Missing caps omit the corresponding remaining values. Leverage brackets use aggregate position notional across accounts for the symbol. The roughly one-second snapshot reserves no capacity.
+
 ## 8. Deposits and withdrawals
 
 Deposit (on-chain):
@@ -423,6 +432,8 @@ ORDER_REPLACED, teeSequence, rollupId? }`. A recorded success wins over later
 rejected retries. JSON `404 { error, requestId }` = not recorded yet (not proof
 of no effect); plain-text 404 = wrong route.
 
+If a required mark is stale or missing, the account read can still return HTTP 200 with `priceUnavailable: { symbols, message }`. Keep stored balances, positions, orders and pending withdrawals visible. Account valuation fields can be empty and position liquidation prices are unavailable. Show available balance only when supplied; a missing figure is unknown. Where supplied, `liquidationPending: true` signals an unresolved liquidation. A withdrawal can return `409 LIQUIDATION_PENDING`; refresh account state before another attempt.
+
 ## 10. Market data and WebSocket
 
 - `/prices` → `{ prices: [{ symbol, price, priceDecimal, timestamp }] }`. Use
@@ -447,7 +458,7 @@ no per-symbol filter).
 
 Private channels `orders`, `positions`, `fills` need a session-signed
 `WebSocketAuth`: add `user`, `timestamp`, `signature` to the SUBSCRIBE. Channel
-`liquidations` is public for the lane — filter by `partnerChainKey` and
+`liquidations` is public for the selected partner-chain. Filter by `partnerChainKey` and
 `data.user` (case-insensitive) before applying. One connection per account/lane.
 `ERROR { code, message }` (e.g. `UNAUTHORIZED`): renew session, reconnect,
 re-sign, resubscribe. `UNSUBSCRIBE { channels }` → `UNSUBSCRIBED`.
@@ -460,6 +471,8 @@ Account events (`{ type, channel, partnerChainKey, data }`):
 | `POSITION_UPDATE` / `positions` | `user`, `symbol`, `quantity`, `entryPrice`, `accumulatedFunding`, `openTimestamp` (close = qty and entry `"0"`) |
 | `FILL` / `fills` | `fillId` (= REST trade `id`), `orderId` (`"0"` for admin closes), `user`, `symbol`, `side`, `quantity`, `price`, `fee`, `realizedPnl?`, `timestamp` |
 | `LIQUIDATION` / `liquidations` | `liquidationId`, `user`, `symbol`, `liquidatedQuantity` (positive), `liquidationPrice`, `penalty`, `remainingCollateral`, `timestamp` |
+
+One liquidation message describes each closed position. A close sets position quantity and entry price to zero. Refresh account state and trade history after a gap.
 
 Scales: qty 1e8, prices 1e18, money 1e6. No `TRIGGERED` status (activated
 triggers become `NEW`). No replay; events can drop. Fill toasts dedupe by
@@ -485,6 +498,14 @@ Error body: `{ error, code, details? }`; may be non-JSON from proxies.
 | `404 USER_NOT_FOUND`, `ORDER_NOT_FOUND` | Check context; reconcile fills/cancels |
 | `400 INVALID_PAGINATION` | Fix offset; don't retry |
 | `400 UNSUPPORTED_SYMBOL` | Symbol not on lane; don't retry |
+| `400 RISK_CAP_EXCEEDED`, `MAX_OPEN_INTEREST`, `EXCEEDS_MAX_LEVERAGE` | Review lane usage, the largest bracket or the selected tier, respectively. Reassess size or leverage before signing again. |
+| `503 PARTNER_CHAIN_NOT_READY` | The lane is known but pending or its runtime is unavailable. Back off and keep the same lane. |
+| `503 PRICE_UNAVAILABLE` | Wait for fresh required prices before relying on leverage, valuation or usage reads. |
+| `409 MARKET_HALTED`, `SYMBOL_ADJUSTMENT_IN_PROGRESS` | New orders, including closes, can be refused during a halt or contract adjustment. Refresh market and account state before acting again. |
+| `409 SYMBOL_ADJUSTMENT_CLOSE_ONLY`, `OFFLOT_CLOSE_ONLY` | Opening exposure is restricted. Allowed reductions depend on the adjustment phase and position. |
+| `429 USER_ORDER_QUEUE_FULL` | Serialize submissions per account and respect `Retry-After`. Preserve the order’s original intent and request ID. |
+| `503 RECONCILIATION_FUNDING_PENDING`, `RECONCILIATION_WALLET_PENDING`, `RECONCILIATION_UNVERIFIED` | Honor `Retry-After` and reconcile outstanding writes. For `409 RECONCILIATION_HELD`, wait for the hold to clear. |
+| `409 RESTING_CANCEL_NOT_SUPPORTED` | Keep tracking the venue-routed order and its fills before replacing it. |
 | `409 DUPLICATE_ORDER` | Byte-identical resend; reconcile |
 | `409 REQUEST_IN_PROGRESS` | Outcome unknown; retry only with same `requestId` (re-signed) |
 | `503 ORDER_OUTCOME_UNKNOWN` | Resting order may exist; as above |
