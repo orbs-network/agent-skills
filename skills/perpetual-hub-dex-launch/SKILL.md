@@ -196,8 +196,10 @@ A configured DEX ID takes precedence over `?ref=`. With a blank setting,
 a valid `?ref=` can prompt a referral without a deployment-wide trading gate.
 For a configured code, verify registration before reporting that trading is
 ready. An unregistered code shows a pending notice and disables Enable Trading.
-A failed check offers a retry. Linking requires a connected wallet, accepted
-terms, confirmation and a signature. Opening orders require a fresh backend
+A failed check offers a retry. The Terms of Use dialog requests one wallet signature for an unlinked
+wallet when a referral applies. It saves acceptance after the backend confirms
+the link. Wallets with an existing link or no referral can accept without a
+referral signature. Preserve existing links, including mismatches. Opening orders require a fresh backend
 referral status matching the configured code. Existing authenticated sessions
 can still cancel orders and submit reduce-only exits. A user starting a new
 session must satisfy the affiliate requirement first. Attribution through other
