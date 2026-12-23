@@ -9,7 +9,7 @@ Read the white-label section of `README.md`, `.env.example`, and `lib/partners/t
 
 Preserve the reference app's layout, spacing, typography, responsive behavior, and components. Change only branding (name, logo, colors, and related metadata) unless the user explicitly requests another UI change. The chosen app and Spot partner IDs must not change the layout.
 
-Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates. Use the selected asset for `APP_ICON_URL`. When skipped, retain the current partner icon or the generic custom-brand fallback.
+During a launch, reuse the launch skill’s favicon decision without asking again. Use the selected asset for `APP_ICON_URL`. When skipped, retain the current partner icon or the generic custom-brand fallback.
 
 ## Apply identity and palette
 
@@ -21,6 +21,6 @@ Without `APP_PRIMARY_COLOR`, unspecified values inherit the Orbs light and dark 
 
 ## Check the actual app
 
-Restart the development server after editing env values. Preview desktop and mobile, both modes, navigation, trading forms, menus and wallet dialog where available. Check focus, disabled states, visible contrast, icon and logo loading, metadata, and overflow. A stored theme can override `APP_DEFAULT_THEME`; use a fresh browser context to check the first visit. Verify `APP_THEME_*` in the rendered CSS and review the real UI rather than just a swatch. Preserve the developer playground when restyling the reference checkout; for partner setup, follow the launch skill’s developer-tools build setting. For an isolated branding review use its local brand-preview procedure. Run `yarn typecheck`, `yarn lint`, and `yarn build`, and report blocked states. A theme request does not itself authorize deployment.
+Restart the development server after editing env values. Preview desktop and mobile, both modes, navigation, trading forms, menus and wallet dialog where available. Check focus, disabled states, visible contrast, icon and logo loading, metadata, and overflow. A stored theme can override `APP_DEFAULT_THEME`; use a fresh browser context to check the first visit. Verify `APP_THEME_*` in the rendered CSS and review the real UI rather than just a swatch. Preserve the developer playground when restyling the reference checkout; for partner setup, follow the launch skill’s developer-tools build setting. Use the regular trading app for launch reviews. Reserve isolated brand preview for diagnostics. Run `yarn typecheck`, `yarn lint`, and `yarn build`, and report blocked states. A theme request does not itself authorize deployment.
 
 Compare the reference app and the branded app side by side at matching desktop and mobile viewport sizes in both light and dark themes. Use corresponding routes and UI states, including navigation, trading forms, history, menus, and dialogs when available. Confirm the same layout, spacing, typography, components, and responsive behavior, allowing the requested branding differences. Use an accessible reference deployment or an unmodified reference checkout; fix unintended differences and report any comparison that could not be performed.

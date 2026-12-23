@@ -15,6 +15,17 @@ For an existing DEX, infer the integration path from the installed SDK, framewor
 
 For preparation follow [workspace-setup](../workspace-setup/SKILL.md); when publishing follow [hosting-selection](../hosting-selection/SKILL.md) and the chosen provider instructions. The application skill supplies the product configuration, security requirements, checks and activation process. For optional WalletConnect follow [walletconnect-setup](../walletconnect-setup/SKILL.md) only when relevant.
 
+## Portal launches
+
+Reuse confirmed choices and explicit skips from the brief and verified deployment record. With delegated design, choose defaults for missing preferences, use text branding and a generic icon if needed, and defer optional wallet pairing. Otherwise combine outstanding design questions into one request. Record decisions for updates. Delegating design never grants upload, replacement or spending permission.
+
+Before each public draft or production upload, verify all of the following. Keep local preview available while resolving missing items.
+
+- The brief’s confirmed Builder name matches the rendered trading footer exactly after `Operated by: ` on desktop and mobile. Preserve case, punctuation and internal spaces. Treat it as plain text. If absent or provisional, ask before uploading. Never substitute the DEX name or a wallet.
+- The submitted DEX ID and selected networks match the reviewed build. Required product checks passed. Record the revision, build identifier and intended destination in the private deployment record. Recheck affected items after changes.
+- The intended account and provider site ID are verified. Never identify a replacement by display name alone. Verify plan eligibility and costs. Honor free-only constraints and obtain permission for replacement.
+- The requested design review and publication permissions cover this upload. Honor explicit “ask before publishing” instructions even with delegated design. Reuse valid authorization for the same target and scope.
+
 ## Handoff
 
 Report only applicable fields, distinguishing local or public preview from verified publication: actual website URL and verification; trading activation as verified active, pending, or unknown; RPC configuration and optional wallet configuration as verified, action required, or not applicable. For integrations report changes, checks and deployment state when relevant. Never present a preview URL as a published production URL or infer activation from publication. Give the smallest next action and return to the supplied portal when relevant. Submit a verified website address only when the product documents an authorized submission route. Keep a non-secret record of the source and deployment target for future updates; never store credentials or secret values in it.

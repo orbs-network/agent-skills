@@ -4,7 +4,7 @@ Use this skill for the shared hosting workflow. The calling application skill ow
 
 ## Authorization and preparation
 
-- Respect the user's provider choice and stated limits. A request to launch or deploy authorizes publishing to the intended account within those limits; it does not authorize spending, paid upgrades, DNS changes, domain purchases, messages to third parties, or transactions. Follow any stricter instructions in the calling workflow. Obtain preview acceptance when required, unless the user delegated finalization.
+- Respect the user's provider choice and stated limits. Apply the shared launch policy before any public upload, including a draft. Confirm authorization for the target and respect all approval conditions. Follow any stricter instructions in the calling workflow. Obtain preview acceptance when required, unless the user delegated finalization.
 - Read the app's existing deployment record and verify the source, intended account/team, site ID, stable URL, build settings, environment and outstanding checks. Reuse the owned site and existing authorization for updates. Do not create a replacement just because the session expired or access is blocked.
 - Check [current Netlify pricing](https://www.netlify.com/pricing/) and the actual account plan, limits and overage or pause behavior. Observe any free-only constraint. If costs or terms cannot be verified, prepare the local build and report that publication is blocked. Ask before any spending or paid change.
 - Keep credentials private: the user signs in or consents in their own browser. Never ask for passwords, tokens, keys or seed phrases in chat, print token stores, or save secrets in source, logs, public variables or deployment records.

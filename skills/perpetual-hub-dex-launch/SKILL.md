@@ -7,8 +7,7 @@ description: Onboard a dPERPS partner, collect branding preferences, preview and
 
 Use this checkout as the sole app. Preserve trading UI, API clients, wallet and
 signing flows, exact numeric formats, translations and server authority. Do not
-scaffold a replacement. A launch request authorizes its own-account publication
-within the stated cost limits; this skill alone authorizes no deployment,
+scaffold a replacement. Follow the shared launch policy and the brief’s approval requirements; this skill alone authorizes no deployment,
 purchase, commit, push or team message. For an API-only request, stay in the existing partner project and follow the Perps API integration skill from the portal brief. Use the configured global lane for read-only checks and local fixtures. Funding and live order execution are outside routine launch verification.
 
 Assume the partner has no development or hosting knowledge. Handle discovery,
@@ -83,12 +82,9 @@ finalization was delegated upfront. Then proceed after acceptance or delegation.
 Reuse supplied address choices when that stage arrives. A missing WalletConnect project ID stays blank
 through publication; do not ask for it or open Reown during launch.
 
-A launch request already authorizes publication within its scope. Once the
-design is accepted or finalization is delegated and checks pass, continue through
-hosted draft, production and live verification without asking again whether to
-deploy. If the partner asked you to choose and finish, show the preview and
-continue without an extra design-approval question. Otherwise, an unanswered
-preview is not acceptance.
+Before any hosted draft or production upload, apply the shared Portal launch checks.
+Reuse existing publication authorization within scope. Honor explicit approval
+requirements even when design finalization is delegated. Silence is not acceptance.
 
 Pause only for required missing information or action: the source location, a missing code before attributed publication,
 a reserved design choice, a missing or invalid/taken website address, conflicting site
@@ -175,6 +171,7 @@ settings. Verify `git check-ignore .env.local`. The current settings are:
 
 ```dotenv
 VITE_DEX_ID=THE_SUPPLIED_DEX_ID
+VITE_BUILDER_NAME=
 VITE_WALLETCONNECT_PROJECT_ID=
 ```
 
@@ -227,7 +224,7 @@ and provider login state stay local and ignored.
 
 ## Brand, preview and revise
 
-For a Partner Portal launch, display the operator’s exact legal name as plain text in a visible footer at the bottom of the trading page. Use the name from the brief. If it is missing, ask the partner before publishing. Never infer it from the DEX name. Verify the footer in the preview on desktop and mobile.
+Set `VITE_BUILDER_NAME` to the exact confirmed public Builder name without the label in `.env.local` and in preview and production build environments. Quote the value safely for the destination. Restart or rebuild after changes. Leave it blank for local preview if the name is missing and obtain confirmation before uploading. Verify the “Operated by:” footer with notices visible and apply the shared Portal launch checks before any public upload.
 
 For a new launch, finish this review before the first hosted draft build. For an
 update, reuse accepted branding from `DEPLOYMENT.md` and ask only about requested
@@ -235,7 +232,7 @@ changes. Follow the
 [`perpetual-hub-theme` skill](../perpetual-hub-theme/SKILL.md) for palette generation,
 assets, contrast checks and local preview mechanics.
 
-1. **Collect missing branding together.** Reuse supplied assets or clearly authorized public branding. Ask one concise question for any missing logo, light/dark preference, primary color and app name. Ask about the favicon with the other branding choices: “What would you like as your favicon, the small icon beside your site’s name in a browser tab? You can upload an icon, use your logo, or skip it.” Reuse an existing choice on updates. Invite the user to attach a logo in chat or choose text-only branding; accept color names and natural language. Do not repeat supplied or delegated choices. Image-derived colors are approximate.
+1. **Collect missing branding together.** Follow the shared delegation rules and reuse existing choices. For guided design, combine missing logo or text branding, mode, primary color, app name and favicon (upload, reuse an available logo or skip) in one question.
 2. Inspect supplied assets and apply the answers, or sensible defaults when the user delegates. Do not make logo intake a prerequisite for discussing colors.
 3. If colors are omitted or delegated, take a suitable primary color from the
    supplied logo/website, identifying it as approximate, or use `#6675f7`. Use the chosen
