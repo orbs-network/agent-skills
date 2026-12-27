@@ -1,6 +1,6 @@
-# Spot-specific Netlify requirements
+# Whitelabel Netlify requirements
 
-Apply these requirements alongside the shared Netlify procedure or the fallback.
+Apply these requirements alongside the shared Netlify procedure.
 
 1. **Build settings.** Use Netlify's [Next.js runtime](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/) so route handlers deploy as functions — never a static export, `dist/` upload or SPA catch-all. Confirm Netlify supports the installed Next.js version. If no `netlify.toml` exists, add a minimal one:
 

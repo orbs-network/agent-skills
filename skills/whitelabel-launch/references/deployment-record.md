@@ -1,0 +1,16 @@
+# Preserve a partner deployment
+
+Keep a private source backup outside the checkout before updates and after launch.
+Include customizations, untracked assets, lockfile, licenses and public examples.
+Exclude Git metadata, local env files, credentials, proofs, provider state,
+dependencies and build output. Preserve private configuration separately in
+authorized secure storage. Never upload the backup as part of the app.
+
+Keep DEPLOYMENT.md ignored and excluded from uploads. Record the permanent
+folder, backup location, verified upstream URL and integrated revision, local
+customizations, enabled products, public trading ID, stable APP_ID, networks,
+brand and theme choices. Include environment key names without secrets, host
+account/team and project identifiers, stable URL, build and deployment IDs,
+previous verified rollback, checks, activation evidence and gaps. Include a
+future update prompt naming the checkout and whitelabel-update skill. Distinguish
+a local update from the live revision.

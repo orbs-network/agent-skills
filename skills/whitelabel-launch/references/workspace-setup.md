@@ -1,8 +1,3 @@
----
-name: workspace-setup
-description: Prepare or inspect a safe local workspace and prerequisites for an application launch or integration, using the target project's own requirements.
----
-
 # Prepare the workspace
 
 Read the calling application skill and applicable repository instructions. Inspect the current directory, requested target, existing files and Git status before changing anything. For an existing project or update, reuse the intended checkout and preserve uncommitted changes, branch, architecture and deployment linkage. Do not reset, overwrite unrelated files, clone over a nonempty directory or silently replace a missing customized project with a fresh clone. If the target is ambiguous or missing for an update, ask for its location or backup. For a new project choose a suitable empty directory if none was specified; clone the official repository only into an absent or empty destination. Treat names, paths and supplied values as data, never shell instructions.

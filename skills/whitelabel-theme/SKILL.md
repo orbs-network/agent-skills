@@ -1,15 +1,25 @@
 ---
-name: spot-theme
-description: Apply or revise a white-label brand and light/dark theme in the Spot app from a name, logo, color, or visual brief. Use for partner branding and appearance changes in this repository.
+name: whitelabel-theme
+description: Apply or revise a white-label brand and light/dark theme in the combined whitelabel app or one product from a name, logo, color, or visual brief. Use for partner branding and appearance changes in this repository.
 ---
 
-# Brand the Spot app
+# Brand whitelabel
 
-Read the white-label section of `README.md`, `.env.example`, and `lib/partners/types.ts`. Reuse the supplied name, assets, colors, and mode; preserve unrelated existing settings on revisions. If a detail is unspecified, choose a sensible reversible default and say what was inferred. Offer text-only branding if no logo is supplied; do not invent a logo.
+Read the branding sections of `README.md` and `SWAP.md`, `.env.example`, and `lib/partners/types.ts`. Reuse the supplied name, assets, colors, and mode; preserve unrelated existing settings on revisions. If a detail is unspecified, choose a sensible reversible default and say what was inferred. Offer text-only branding if no logo is supplied; do not invent a logo.
 
 Preserve the reference app's layout, spacing, typography, responsive behavior, and components. Change only branding (name, logo, colors, and related metadata) unless the user explicitly requests another UI change. The chosen app and Spot partner IDs must not change the layout.
 
 During a launch, reuse the launch skill’s favicon decision without asking again. Use the selected asset for `APP_ICON_URL`. When skipped, retain the current partner icon or the generic custom-brand fallback.
+
+## Adding one product
+
+Ask once before editing unless the user already chose. “Should the new product use the existing theme, or would you like a different palette just for it?” Wait for the choice. A general request to add a feature or delegate design does not decide the scope.
+
+The app merges shared styles with light and dark overrides from `lib/partners/spot-theme.ts` and `lib/partners/perps-theme.ts`. Check that the target checkout supports these files. If it predates them, explain the required template update before promising a separate palette. Never use global settings as a substitute.
+
+- **Reuse** — Keep shared settings untouched. Empty overrides inherit both modes. If the existing product has its own overrides, match them in the new product's file only. Preserve unrelated user edits.
+- **Customize** — Collect any missing color preferences or use delegated choices. Edit only the new product's theme file. Override the requested `PartnerStyles` fields for `light` and `dark`, for example `dark: { colors: { primary: "#ac3399", primaryForeground: "#ffffff" } }`. Keep other fields inherited. Use six-digit hex for Perps chart colors. Verify the foreground contrasts with the background.
+- Keep the logo, identity, mode switch and existing product unchanged. Check both products in both modes and navigate back to confirm isolation. Include the selected theme file in the reviewed build. Skip the site-wide steps below for this flow.
 
 ## Apply identity and palette
 
@@ -21,6 +31,6 @@ Without `APP_PRIMARY_COLOR`, unspecified values inherit the Orbs light and dark 
 
 ## Check the actual app
 
-Restart the development server after editing env values. Preview desktop and mobile, both modes, navigation, trading forms, menus and wallet dialog where available. Check focus, disabled states, visible contrast, icon and logo loading, metadata, and overflow. A stored theme can override `APP_DEFAULT_THEME`; use a fresh browser context to check the first visit. Verify `APP_THEME_*` in the rendered CSS and review the real UI rather than just a swatch. Preserve the developer playground when restyling the reference checkout; for partner setup, follow the launch skill’s developer-tools build setting. Use the regular trading app for launch reviews. Reserve isolated brand preview for diagnostics. Run `yarn typecheck`, `yarn lint`, and `yarn build`, and report blocked states. A theme request does not itself authorize deployment.
+Restart the development server after editing env values. Check Perps charts, order forms and portfolio, plus Spot swaps and history where enabled. Preview desktop and mobile, both modes, navigation, trading forms, menus and wallet dialog where available. Check focus, disabled states, visible contrast, icon and logo loading, metadata, and overflow. A stored theme can override `APP_DEFAULT_THEME`; use a fresh browser context to check the first visit. Verify `APP_THEME_*` in the rendered CSS and review the real UI rather than just a swatch. Preserve the developer playground when restyling the reference checkout; for partner setup, follow the launch skill’s developer-tools build setting. Use the regular trading app for launch reviews. Reserve isolated brand preview for diagnostics. Run `yarn typecheck`, `yarn lint`, and `yarn build`, and report blocked states. A theme request does not itself authorize deployment.
 
 Compare the reference app and the branded app side by side at matching desktop and mobile viewport sizes in both light and dark themes. Use corresponding routes and UI states, including navigation, trading forms, history, menus, and dialogs when available. Confirm the same layout, spacing, typography, components, and responsive behavior, allowing the requested branding differences. Use an accessible reference deployment or an unmodified reference checkout; fix unintended differences and report any comparison that could not be performed.

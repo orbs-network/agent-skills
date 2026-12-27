@@ -1,8 +1,3 @@
----
-name: launch-policy
-description: Apply shared partner onboarding policy and handoff when creating, publishing, updating, or integrating an Orbs-powered DEX. Use with the relevant application skill, which owns product-specific requirements.
----
-
 # Partner launch policy
 
 Treat the partner as non-technical unless they show otherwise. Inspect the request, existing project, tools, configuration and available authorized accounts before asking. Use values already supplied; choose routine technical settings and sensible branding defaults. Reuse supplied or approved public brand assets, preserve an existing DEX's architecture and branding, and ask at most one consolidated optional branding question when helpful. Ask only for missing essential information, a meaningful product decision, personal authentication or authorization that is actually required. Explain a necessary choice in plain language with a recommendation. Continue after successful steps without repeated confirmations.
@@ -13,7 +8,7 @@ Use official login/OAuth flows for authentication; never request passwords, reco
 
 For an existing DEX, infer the integration path from the installed SDK, framework, current routing code and requested features. If product scope is still unclear, ask which trading features the partner wants. A branding review can proceed before RPC signup when the app supplies a local display-only preview.
 
-For preparation follow [workspace-setup](../workspace-setup/SKILL.md); when publishing follow [hosting-selection](../hosting-selection/SKILL.md) and the chosen provider instructions. The application skill supplies the product configuration, security requirements, checks and activation process. For optional WalletConnect follow [walletconnect-setup](../walletconnect-setup/SKILL.md) only when relevant.
+For preparation follow [workspace-setup](workspace-setup.md); when publishing follow [hosting-selection](../../hosting-selection/SKILL.md) and the chosen provider instructions. The application skill supplies the product configuration, security requirements, checks and activation process. For optional WalletConnect follow [walletconnect-setup](../../walletconnect-setup/SKILL.md) only when relevant.
 
 ## Portal launches
 
