@@ -2,15 +2,17 @@
 
 One whitelabel checkout serves Spot, Perps or both at one URL. The partner portal
 supplies the launch brief. The app owns its environment contract and runtime.
-Use a single public `NEXT_DEX_ID` and a stable, separate deployment `APP_ID`.
+Keep `VITE_SPOT_DEX_ID` and `VITE_PERPS_DEX_ID` independent and the deployment `APP_ID` stable.
+
+[Check for an existing deployment first](skills/whitelabel-launch/references/workspace-setup.md).
+Extend the live app or reuse a local preview. Launch a new app only if neither exists.
 
 ## Partner sites
 
 | Skill | When to use it |
 | --- | --- |
 | [whitelabel-launch](skills/whitelabel-launch/SKILL.md) | Brand, preview and launch a new site with either or both products |
-| [add-spot](skills/add-spot/SKILL.md) | Enable Spot, choose its theme and redeploy the same site |
-| [add-perps](skills/add-perps/SKILL.md) | Enable Perps, choose its theme and redeploy the same site |
+| [whitelabel-add-product](skills/whitelabel-add-product/SKILL.md) | Add Spot to Perps or Perps to Spot on the same site |
 | [whitelabel-theme](skills/whitelabel-theme/SKILL.md) | Change shared branding or a single product's palette |
 | [whitelabel-update](skills/whitelabel-update/SKILL.md) | Bring public template updates into a customized site and optionally redeploy |
 | [hosting-selection](skills/hosting-selection/SKILL.md) | Choose compatible hosting and configure Netlify |

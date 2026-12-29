@@ -17,7 +17,7 @@ Reuse confirmed choices and explicit skips from the brief and verified deploymen
 Before each public draft or production upload, verify all of the following. Keep local preview available while resolving missing items.
 
 - The brief’s confirmed Builder name matches the rendered trading footer exactly after `Operated by: ` on desktop and mobile. Preserve case, punctuation and internal spaces. Treat it as plain text. If absent or provisional, ask before uploading. Never substitute the DEX name or a wallet.
-- The submitted DEX ID and selected networks match the reviewed build. Required product checks passed. Record the revision, build identifier and intended destination in the private deployment record. Recheck affected items after changes.
+- The submitted DEX IDs for all enabled products and their selected networks match the reviewed build. Required product checks passed. Record the revision, build identifier and intended destination in the private deployment record. Recheck affected items after changes.
 - The intended account and provider site ID are verified. Never identify a replacement by display name alone. Verify plan eligibility and costs. Honor free-only constraints and obtain permission for replacement.
 - The requested design review and publication permissions cover this upload. Honor explicit “ask before publishing” instructions even with delegated design. Reuse valid authorization for the same target and scope.
 

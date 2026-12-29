@@ -9,7 +9,7 @@ the user already authorized this update.
    deployment record and provider state. Save the last verified deployment and
    prior settings for rollback. Never create a replacement site. If the app has
    never been deployed, verify locally and report that first publication is pending.
-2. Apply the changed settings to preview and production build and runtime scopes.
+2. Apply the changed settings to preview and production build environments.
    Include the chosen theme files. Rebuild and follow [release checks](verification.md).
    Check both products in the preview before promoting the reviewed changes.
 3. Redeploy and verify both products at the original production URL. Check the

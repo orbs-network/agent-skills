@@ -11,19 +11,53 @@ Preserve the reference app's layout, spacing, typography, responsive behavior, a
 
 During a launch, reuse the launch skill’s favicon decision without asking again. Use the selected asset for `APP_ICON_URL`. When skipped, retain the current partner icon or the generic custom-brand fallback.
 
-## Adding one product
+## Show the full DEX and revise themes
 
-Ask once before editing unless the user already chose. “Should the new product use the existing theme, or would you like a different palette just for it?” Wait for the choice. A general request to add a feature or delegate design does not decide the scope.
+Use [whitelabel-add-product](../whitelabel-add-product/SKILL.md) for product enablement.
+For a first look, reuse existing colors unless the user already chose changes.
+Never block the preview on an optional palette choice.
 
-The app merges shared styles with light and dark overrides from `lib/partners/spot-theme.ts` and `lib/partners/perps-theme.ts`. Check that the target checkout supports these files. If it predates them, explain the required template update before promising a separate palette. Never use global settings as a substitute.
+1. Run the regular trading app with `SPOT_BRAND_PREVIEW=false` and developer
+   tools off. Reuse a verified running preview or start `yarn dev` on a free
+   loopback port. Confirm the actual origin and partner before sharing.
+2. Open the working app for the user when possible. Give clickable links on the
+   same origin to each enabled screen. For combined apps include Spot `/swap`,
+   Perps `/trade/BTC` and Portfolio `/trade/portfolio`. Show how to open
+   orders with **Activity** in the Swap panel. Omit a separate Orders link.
+   Check the final rendered screens and navigation. Keep the preview running
+   during review. If the user cannot reach localhost, use the environment's
+   private preview mechanism where available. Honor public upload approval.
+3. Show how to switch light and dark modes. Offer to keep the current look,
+   change Spot only, change Perps only, or change both together or independently.
+   Ask for desired changes in the context of the running preview. Honor choices
+   already supplied and delegated design. Keep unrelated settings intact.
+4. Apply requested revisions locally, refresh and recheck the affected screens.
+   Return the updated links and describe the changes. Finish requested design
+   review before publication. Never treat preview or theme edits as upload consent.
 
-- **Reuse** — Keep shared settings untouched. Empty overrides inherit both modes. If the existing product has its own overrides, match them in the new product's file only. Preserve unrelated user edits.
-- **Customize** — Collect any missing color preferences or use delegated choices. Edit only the new product's theme file. Override the requested `PartnerStyles` fields for `light` and `dark`, for example `dark: { colors: { primary: "#ac3399", primaryForeground: "#ffffff" } }`. Keep other fields inherited. Use six-digit hex for Perps chart colors. Verify the foreground contrasts with the background.
-- Keep the logo, identity, mode switch and existing product unchanged. Check both products in both modes and navigate back to confirm isolation. Include the selected theme file in the reviewed build. Skip the site-wide steps below for this flow.
+## Choose the scope
+
+The app merges shared styles with light and dark overrides from
+`lib/partners/spot-theme.ts` and `lib/partners/perps-theme.ts`. Check support
+in the target checkout before promising separate palettes.
+
+- **Reuse** — Empty overrides inherit both modes. If the existing product has
+  custom overrides, match them in the new product's file only when requested.
+- **One product** — Edit only its theme file. Leave the other palette unchanged.
+- **Two independent palettes** — Apply the requested colors to each file separately.
+- **One shared palette** — Use the shared settings below. Review existing overrides
+  that mask the requested changes and reconcile only those in scope.
+
+Override the requested `PartnerStyles` fields for `light` and `dark`, for example
+`dark: { colors: { primary: "#ac3399", primaryForeground: "#ffffff" } }`.
+Use six-digit hex for Perps chart colors. Check contrast in each mode and
+switch between products and back to verify isolation. Keep the identity, logo
+and shared mode switch unless explicitly requested. Include selected theme
+files and settings in the reviewed build.
 
 ## Apply identity and palette
 
-Put partner assets in `public/` and configure the ignored `.env.local`, preserving unrelated entries. The example env file is intentionally minimal; add optional brand and theme variables to `.env.local` as needed. Use `APP_ID`, `APP_NAME`, `APP_WORDMARK`, `APP_LOGO_URL`, `APP_LOGO_ALT`, `APP_ICON_URL`, `APP_APPLE_ICON_URL`, `APP_TITLE`, `APP_DESCRIPTION`, and `APP_TRADING_LABEL` as appropriate. Set a stable non-`orbs` `APP_ID` to identify the deployment. The reference layout is independent of app and Spot partner IDs. With a custom brand and no image, navigation uses text and a generic icon; provide actual partner icons when available. Check image proportions and avoid duplicating a wordmark already in the logo.
+Put partner assets in `public/` and configure the ignored `.env.local`, preserving unrelated entries. The example env file is intentionally minimal; add optional brand and theme variables to `.env.local` as needed. Preserve existing overrides. `VITE_APP_NAME` and `VITE_LOGO_URL` take precedence over `APP_NAME` and `APP_LOGO_URL`. Use `APP_ID`, `VITE_APP_NAME`, `APP_WORDMARK`, `APP_LOGO_URL`, `APP_LOGO_ALT`, `APP_ICON_URL`, `APP_APPLE_ICON_URL`, `APP_TITLE`, `APP_DESCRIPTION`, and `APP_TRADING_LABEL` as appropriate. Set a stable non-`orbs` `APP_ID` to identify the deployment. The reference layout is independent of app and Spot partner IDs. With a custom brand and no image, navigation uses text and a generic icon; provide actual partner icons when available. Check image proportions and avoid duplicating a wordmark already in the logo.
 
 `APP_DEFAULT_THEME` is `light` or `dark`. Set `APP_PRIMARY_COLOR` to a six-digit brand hex to generate both palettes; use the JSON overrides below only for requested refinements. `APP_THEME_LIGHT` and `APP_THEME_DARK` are single-line JSON objects using `PartnerStyles` properties, including nested `colors`, not CSS variable names. Values are CSS strings; the parser rejects unknown keys, empty values, semicolons, braces, and markup. Quote the JSON in the env file, especially hex values containing `#`. See `lib/partners/config.ts`, `lib/partners/themes.ts`, and `lib/partners/styles.ts` for merging and the mapped variables.
 

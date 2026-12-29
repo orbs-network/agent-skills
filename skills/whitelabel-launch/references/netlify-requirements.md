@@ -2,6 +2,13 @@
 
 Apply these requirements alongside the shared Netlify procedure.
 
+For a Vite checkout use `yarn build` and publish `dist/`. Verify that
+`public/_redirects` is copied and deep links load the app. Set the public
+build variables for preview and production, including each product's own
+ID. Keep credentials off the client. Verify the draft before publication.
+
+## Legacy Next.js checkouts only
+
 1. **Build settings.** Use Netlify's [Next.js runtime](https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/) so route handlers deploy as functions — never a static export, `dist/` upload or SPA catch-all. Confirm Netlify supports the installed Next.js version. If no `netlify.toml` exists, add a minimal one:
 
    ```toml
