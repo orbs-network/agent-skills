@@ -45,7 +45,7 @@ A saved product may have no website, and a missing URL may hide a live site.
 | --- | --- |
 | Spot deployed, Perps requested | [Add Perps](../../whitelabel-add-product/SKILL.md) to this site |
 | Perps deployed, Spot requested | [Add Spot](../../whitelabel-add-product/SKILL.md) to this site |
-| Requested products already live | Verify their IDs and routes. Skip repeated setup and perform only requested changes |
+| Requested products already live | On build or update, [sync the template](../../whitelabel-update/SKILL.md#sync-the-template-once-per-request), verify IDs and routes and skip repeated setup |
 | No deployment, existing checkout or preview | Reuse it, enable any missing requested product there, and follow first-publication instructions when authorized |
 | No deployment or existing project | [Launch one app](../SKILL.md) with the requested UI products |
 

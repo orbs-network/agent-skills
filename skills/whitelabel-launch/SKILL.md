@@ -1,6 +1,6 @@
 ---
 name: whitelabel-launch
-description: Launch a branded Spot, Perps or combined DEX from the Orbs whitelabel Vite template. Configure one checkout, preview the actual app and publish to one URL when requested.
+description: Build or update a branded Spot, Perps or combined DEX from the Orbs whitelabel Vite template. Configure one checkout, preview the actual app and publish to one URL when requested.
 ---
 
 # Launch a whitelabel site
@@ -16,9 +16,16 @@ Keep API-only integrations in their existing app.
 [Find the intended project](references/workspace-setup.md) without starting login.
 Back up existing work before changes. Resolve conflicting IDs before editing.
 Never infer one registration from another, the display name or APP_ID.
-If a live or local project already has one product, use [whitelabel-add-product](../whitelabel-add-product/SKILL.md)
-for a missing product. Reuse any local preview. Start a new local preview only when discovery finds no relevant project and none is expected. Use
-[whitelabel-update](../whitelabel-update/SKILL.md) for upstream fixes.
+
+- **Existing checkout, published or local** — [Sync the official template](../whitelabel-update/SKILL.md#sync-the-template-once-per-request)
+  on every build or update, even when both products are already enabled or
+  no URL is recorded. Then [add any missing product](../whitelabel-add-product/SKILL.md)
+  without repeating discovery or sync. Reuse the preview and preserve all
+  enabled products. If no product is missing, verify settings and continue to review.
+- **Known site without source** — Recover the customized checkout or request its
+  location or backup. Never create a replacement.
+- **No evidence of a project and none expected** — Clone the latest official
+  default branch once and record its revision for future updates.
 
 ### Prepare one checkout
 

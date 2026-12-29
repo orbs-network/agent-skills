@@ -7,8 +7,8 @@ description: Add Spot to a Perps app or enable Perps on a Spot DEX in the existi
 
 ## Identify the existing site
 
-First [check what is deployed](../whitelabel-launch/references/workspace-setup.md).
-Run the read-only [ID lookup](scripts/find-app.mjs) as described there before asking for a folder.
+Reuse discovery from the current launch. Otherwise [check what is deployed](../whitelabel-launch/references/workspace-setup.md).
+During discovery run the read-only [ID lookup](scripts/find-app.mjs) as described there before asking for a folder.
 If nothing is live, reuse the local preview. Only if there is no project either,
 [launch one app](../whitelabel-launch/SKILL.md) with the requested products.
 Read the [launch policy](../whitelabel-launch/references/launch-policy.md).
@@ -16,11 +16,15 @@ Locate the partner's customized checkout from the request and private DEPLOYMENT
 Confirm the target if ambiguous. Reuse the same checkout, wallet, hosting project and
 URL. Keep API integrations in their existing app.
 
+Before checking template capabilities or enabling a product, [sync the official
+template](../whitelabel-update/SKILL.md#sync-the-template-once-per-request)
+unless already checked in this request. Include local previews and projects
+with both products enabled. Preserve the pre-update backup.
+
 Read the checkout instructions, README.md, SWAP.md and .env.example. Check
 both app route groups, lib/products.ts and scripts/public-env.ts for independent
 IDs. A standalone app needs migration. If the template lacks these settings,
-explain the gap and use [whitelabel-update](../whitelabel-update/SKILL.md)
-when an update is requested. Never scaffold another trading app.
+report the gap and leave the unsupported addition pending. Never scaffold another trading app.
 
 Inspect effective flags and IDs in local, shell, mode-specific and hosted build
 settings. Both flags default on. Compare the preview and live site separately.
@@ -34,7 +38,7 @@ Use the requested product and actual configuration to choose the change.
 
 ## Configure the addition
 
-Before editing, [back up the site](../whitelabel-launch/references/deployment-record.md).
+If not already backed up for this change, [back up the site](../whitelabel-launch/references/deployment-record.md).
 Follow [full preview and theme review](../whitelabel-theme/SKILL.md) even when
 both products are already enabled. Show the working app first. Offer edits to
 Spot, Perps or both. Preserve existing colors unless changes are requested.
