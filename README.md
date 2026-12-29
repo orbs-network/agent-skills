@@ -34,7 +34,6 @@ Keep the condensed Perps API reference aligned with the integration guide.
 
 | Skill | When to use it |
 | --- | --- |
-| [whitelabel-sync](skills/whitelabel-sync/SKILL.md) | Internally port public frontend fixes from perpetual-hub into the whitelabel template |
 | [code-review](skills/code-review/SKILL.md) | Audit a repository and prioritize findings |
 | [product-ux-review](skills/product-ux-review/SKILL.md) | Review product strategy, journeys and interface design |
 | [e2e-test-and-fix](skills/e2e-test-and-fix/SKILL.md) | Reproduce browser bugs, fix them and add regression coverage |
