@@ -7,9 +7,44 @@ description: Select hosting for an authorized partner application launch or upda
 
 First obtain the application skill's deployment profile: framework and runtime (static or server), build and route requirements, build/runtime environment and secret scopes, required network or shared persistent rate-limit protection, and verification checks. Do not infer that a static upload or a free plan supports a server application. Inspect existing links, deployment records, configuration and authorized provider accounts without exposing credentials.
 
-1. For an existing site, verify and preserve the actual account, team, site ID and target unless migration is requested. A failed login or missing local link is not permission to create a replacement. Resolve ambiguity before deploying.
-2. Respect a requested provider if compatible. Otherwise reuse a suitable authenticated account with clear ownership. If no suitable account or preference exists, default to Netlify only if the deployment profile and actual plan support it. For Netlify, follow [the Netlify procedure](references/netlify.md), including when the user directly requests Netlify hosting.
-3. Verify current provider documentation, account plan, commercial eligibility, quotas, overage behavior and security capabilities against the profile before creating a site or deploying. Do not weaken application security requirements to fit a host. Explain material limits; never incur charges or upgrade without explicit consent. If terms or compatibility cannot be verified, keep publication pending.
-4. If the default or requested provider is unavailable or incompatible, investigate a supported alternative against the same profile and recommend one in plain language. Do not repeatedly ask the partner to choose technical providers. If none can be verified, report the blocker and continue local work. Guide official signup/login only when needed; the user handles credentials and MFA in the provider's flow.
+## Check access without starting login
 
-For a new hosted site, ask which website address or provider subdomain the user wants before creating the site, unless they already supplied a preference or explicitly delegated address selection. Present two choices: (1) enter a preferred URL or provider subdomain, or (2) let the agent select an available address. Include a readable suggestion based on the DEX name and explain the provider suffix. Wait for the choice before creating the site. Verify availability with the provider. If the chosen address is unavailable or invalid, explain and ask for a replacement or permission to substitute; if address selection was delegated, choose a readable available alternative. Report the accepted address. Do not create throwaway sites to test names. A public preview or production deployment requires the corresponding authorization; a local preview request alone does not authorize an upload. Application-specific deployment and verification remain with the calling skill.
+Before listing projects on **any** provider, including during discovery, require
+evidence of an authorized session from a connected account or a credential
+presence check that cannot prompt, open a browser or start a device flow.
+Never expose credential values. Confirm account identity with an authenticated
+read-only operation guaranteed to fail without interaction. Only then list
+projects using the same non-interactive access. CLI flags alone are insufficient.
+Never probe with Vercel project listing, whoami or other commands that might
+start login. If safe access is absent, expired, ambiguous or unverified, skip
+the listing and mark remote state unknown. Never infer that no site exists.
+Keep local work moving. Defer login to requested publication or explicit account setup.
+
+## Choose hosting for the partner
+
+1. Preserve an existing verified account, team, site and URL unless migration
+   was requested. Recover missing access before updating. Never create a
+   replacement because a session expired or a local link is missing.
+2. Honor a compatible provider or infrastructure preference. Otherwise prefer a
+   suitable partner-owned connected account, then select a compatible service
+   based on current terms. Verify commercial eligibility, security, plan, quotas,
+   overages and pause behavior against official documentation and the actual
+   account before creating or uploading. For free-only launches exclude paid
+   plans, automatic charges and unverified terms. Never spend or upgrade without
+   explicit consent. If no option qualifies, keep the preview and explain why.
+3. Recommend one path in plain language. Explain that hosting puts the site
+   online at a public address, name the service and mention material limits.
+   When approval is outstanding offer “Publish for me” first, with the option
+   to use an existing account or choose a provider. Skip the menu when already
+   authorized. Only when needed, guide the user through official browser signup,
+   sign-in or MFA for that service. Verify access again before listing projects.
+   Reconcile existing sites before creating anything.
+4. For a new whitelabel site, choose an available readable provider address
+   based on the DEX name by default. Honor supplied addresses and ask before
+   substituting one. Confirm availability with the provider. Never create
+   throwaway sites. For other apps follow the caller’s address policy or ask
+   when selection is undelegated. Never purchase a domain or change DNS as
+   part of this default. Offer optional domain setup after verification.
+5. Follow [the Netlify procedure](references/netlify.md) if selected. Apply
+   the calling skill's checks and authorization for each public draft,
+   production upload and replacement. A local preview grants none of these.

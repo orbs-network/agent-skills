@@ -1,24 +1,29 @@
 # Verify and publish the combined app
 
+For local checks leave hosted settings untouched. For release set `VITE_APP_URL` to the verified canonical URL and rebuild.
 Run the checkout's checks with the effective build settings. Restart after env
 changes and avoid concurrent dev and production builds in the same output tree.
 
 - Run `yarn check:public`, `yarn typecheck`, `yarn lint`, `yarn test` and
-  `yarn build`. Review dependency audit findings before release.
+  `yarn build`. Serve the production build with `yarn preview` for route checks. Review dependency audit findings before release.
 - For Spot click **Activity** in the Swap panel. Verify the orders modal opens,
   shows activity filters or the wallet prompt, and closes back to /swap. Check advanced tabs,
   token selection and read-only quotes. Verify the HTML data-spot-partner and
   data-spot-platform match the launch partner and exact ID. Verify developer
   routes and debug overrides are disabled. Check Portal fee approval separately at
   `https://agents-sink.orbs.network/platforms/{exact Spot Dex ID}` after submission.
-  A failed lookup means unknown. Spot trading can precede fee approval.
+  Partner fees accrue on new trades only after approval. A failed lookup means unknown. Spot trading can precede fee approval.
   Compare requested chain IDs against
-  SPOT_CHAINS and verify actual RPC network identity without exposing URLs.
-- For Perps verify the registered referral separately. Check /trade/BTC and
+  SPOT_CHAINS, report networks missing from the forms and verify actual RPC
+  network identity without exposing URLs.
+- For Perps check registration and website access only via the Perps API.
+  Check development proxies `/__backend` and `/__backend-ws`. Use offline fixtures
+  to verify retry on lookup failure, blocked opening orders without a fresh
+  matching wallet link and preserved cancellation and reduce-only exits. Check /trade/BTC and
   /trade/portfolio. Run `yarn check:perps-origin <origin>` for each deployment origin. Verify the local development proxy and direct production REST
   and WebSocket access, market data and registration status. Pending registration and failed
   checks must block activation. Respect the server's authorization decisions.
-- With both enabled run `yarn test:routes` against the running app using TEST_ORIGIN
+- With both enabled verify / opens /trade/BTC and run `yarn test:routes` against the running app using TEST_ORIGIN
   for a custom port. With one enabled verify disabled links are absent and disabled
   routes redirect to /swap or /trade/BTC as appropriate. Check direct loads,
   mobile and desktop navigation, both color modes, exact builder footer and wallet

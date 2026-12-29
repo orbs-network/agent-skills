@@ -22,7 +22,8 @@ A saved product may have no website, and a missing URL may hide a live site.
    It cannot prove what was deployed. Check overrides, unchecked folders,
    mode differences and conflicts before relying on a match.
 2. Check supplied URLs, matching DEPLOYMENT.md files and linked project IDs.
-   Use read-only listings in already authorized hosting accounts to find
+   First apply the [non-interactive access check](../../hosting-selection/SKILL.md#check-access-without-starting-login). Skip inaccessible providers without login.
+   Use read-only listings in verified authorized hosting accounts to find
    matching projects and production domains, including when no project is linked
    locally. Confirm the partner using product-specific IDs, APP_ID and project
    metadata. Never match on a name, truncated ID or the other product's ID alone.

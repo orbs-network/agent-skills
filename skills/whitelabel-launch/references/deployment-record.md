@@ -7,7 +7,12 @@ dependencies and build output. Preserve private configuration separately in
 authorized secure storage. Never upload the backup as part of the app.
 
 Create the record at first local preview, even before publication. Mark provisional
-IDs and local-only status explicitly. Refresh it after submission and deployment.
+IDs and local-only status explicitly. Track the verified checkout, local origin,
+product settings, display name, operator and asset choices separately. Record
+review status (pending, approved or delegated) against the reviewed revision
+and local changes. Refresh after edits, invalidate stale approvals when design
+changes and verify the running app matches before reuse. Never treat this
+record as upload permission. Refresh it after submission and deployment.
 Keep DEPLOYMENT.md ignored and excluded from uploads. Record the permanent
 folder, backup location, verified upstream URL and integrated revision, local
 customizations, enabled products, separate Spot and Perps IDs, stable APP_ID, networks,
