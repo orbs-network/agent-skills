@@ -49,12 +49,14 @@ Preserve the current flags on an existing deployment unless a change was request
 | Perps only | false | true |
 | Both | true | true |
 
-- Set `VITE_SPOT_DEX_ID` to the exact Spot platform ID, preserving case for
-  attribution and order history. Set `VITE_PERPS_DEX_ID` to the registered Perps
-  referral. Perps uppercases it and accepts 1–30 ASCII letters, digits, underscores
-  or hyphens. Verify each assignment independently. Only use the same value for
-  both when confirmed for both products. Leave unused IDs empty.
-  Explicitly blank new provisional IDs locally. Keep unassigned drafts local. Never replace an existing ID with a provisional one.
+- Use each DEX ID supplied in the launch brief immediately for local, preview
+  and production builds, including IDs marked provisional. Do not ask whether
+  the partner submitted or saved them. Portal submission can follow deployment.
+  Set `VITE_SPOT_DEX_ID` exactly as supplied, preserving case and any suffix.
+  Set `VITE_PERPS_DEX_ID` to the supplied Perps referral. Perps uppercases it
+  and accepts 1–30 ASCII letters, digits, underscores or hyphens. Use the same
+  value for both only when supplied for both. Leave unused IDs empty. If a
+  requested product has no ID, blank its setting and keep the draft local.
 - Use a stable, separate, unique `APP_ID`, the supplied `VITE_APP_NAME` and confirmed
   `VITE_BUILDER_NAME`. Set `VITE_DEVELOPER_TOOLS=false` and
   `SPOT_BRAND_PREVIEW=false`. For Portal Spot set `VITE_SPOT_PARTNER=launch`.

@@ -4,19 +4,19 @@ Before cloning, changing settings or creating a hosting project, determine
 what is already deployed for this DEX. Treat Portal records as setup data.
 A saved product may have no website, and a missing URL may hide a live site.
 
-1. Look up the full confirmed IDs in the current checkout and direct children
+1. Look up the full supplied DEX IDs in the current checkout and direct children
    of `~/Documents/Whitelabel/`, including folders named for a previous ID or
    brand. Run the reviewed [find-app.mjs](../../whitelabel-add-product/scripts/find-app.mjs)
    from the same skills revision using Node 22.12+ and the partner checkout
-   as the working directory. Pass only known, submitted values as literal
-   arguments. Omit unknown or provisional IDs and their options.
+   as the working directory. Pass the supplied product IDs as literal
+   arguments, including provisional IDs. Omit missing IDs and their options.
 
    ```sh
    node /path/to/skills/whitelabel-add-product/scripts/find-app.mjs --spot 'ExactSpot1' --perps 'PERPS_CODE'
    ```
 
    If unavailable, perform the same bounded lookup manually. For drafts without
-   confirmed IDs use the supplied folder, brand and private preview record as
+   supplied IDs use the supplied folder, brand and private preview record as
    leads. Check known custom paths separately. Never source env files or print
    them. The script compares local development and production env files only.
    It cannot prove what was deployed. Check overrides, unchecked folders,

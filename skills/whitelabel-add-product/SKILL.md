@@ -47,18 +47,18 @@ and pending orders intact. Use ignored local settings. Ensure both flags resolve
 to true. Keep developer tools and brand preview off for a partner build.
 
 - **Adding Spot** — Set `VITE_SPOT_PARTNER=launch` for Portal Spot and
-  `VITE_SPOT_DEX_ID` to the exact submitted platform ID including case and suffix.
+  `VITE_SPOT_DEX_ID` to the exact supplied platform ID including case and suffix.
   A nonempty ID selects Launch. Preserve direct integrations separately.
-- **Adding Perps** — Set `VITE_PERPS_DEX_ID` to the confirmed referral. The app
+- **Adding Perps** — Set `VITE_PERPS_DEX_ID` to the supplied referral. The app
   uppercases it and requires `^[A-Z0-9_-]{1,30}$`. Use the global backend lane
   for Portal Perps. Preserve referral checks, cancellation and reduce-only exits.
   Verify legacy dedicated routing separately.
 
 Resolve ID conflicts before editing. Never infer either ID from APP_ID or the
-other product. Follow the checkout's migration map for legacy settings. For an
-unassigned addition, explicitly blank only its new ID locally to prevent legacy
-fallback. Preserve confirmed IDs. Keep provisional previews local and wait for
-the submitted ID before publishing.
+other product. Follow the checkout's migration map for legacy settings. Use the supplied
+ID for the new product in all builds, even when provisional. Do not ask whether
+it was submitted or saved. If no ID was supplied for the addition, explicitly
+blank only its new ID to prevent legacy fallback and keep the preview local.
 
 ## Verify and hand off
 
