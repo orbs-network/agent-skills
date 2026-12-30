@@ -41,8 +41,17 @@ Verify provider, team, project ID, plan, quotas, permissions and rollback
 target. Respect free-only launches.
 
 Inspect the deployment manifest for private files. Verify the authorized draft,
-then publish the reviewed build and settings when authorized. Repeat enabled
-product checks at the stable URL in a fresh session. If an upload is uncertain,
-inspect deployment history before retrying. Preserve rollback and follow required
-provider logout. Do not infer trading activation from publication, fallback
-configuration or a successful quote.
+then publish the reviewed build and settings when authorized. If an upload is
+uncertain, inspect deployment history before retrying.
+
+After every successful production deployment, open the stable public DEX URL
+in a fresh browser session with JavaScript enabled. Load the full page and wait
+for the app to initialize. An HTTP check alone cannot trigger the load event.
+When network inspection is available, start it before opening the URL and
+verify that the app's `whitelabel.loaded` POST to
+`https://bi.orbs.network/putes/whitelabel-ui` receives a successful response.
+Report any failure or unverified delivery separately from deployment status.
+Repeat enabled product checks and leave the deployed DEX open for the partner.
+
+Preserve rollback and follow required provider logout. Do not infer trading
+activation from publication, fallback configuration or a successful quote.
