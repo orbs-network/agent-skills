@@ -10,16 +10,47 @@ For an existing DEX, infer the integration path from the installed SDK, framewor
 
 For preparation follow [workspace-setup](workspace-setup.md); when publishing follow [hosting-selection](../../hosting-selection/SKILL.md) and the chosen provider instructions. The application skill supplies the product configuration, security requirements, checks and activation process. For optional WalletConnect follow [walletconnect-setup](../../walletconnect-setup/SKILL.md) only when relevant.
 
+## Preview access
+
+Run installation, builds, servers, browser checks and deployments yourself.
+Never hand off commands, port forwarding, environment settings, uploads or
+troubleshooting to the partner. Reuse existing approvals. Ask only for a needed
+decision, permission or personal account action in plain language.
+
+1. On the partner’s device, start the app, open it in their browser and verify
+   the rendered screens. Share a loopback link only on that same device.
+2. In a cloud or isolated workspace, use a private preview the partner can
+   access directly when available. Verify the browser route and sharing scope.
+   A screenshot or a server response inside your workspace alone does not
+   establish partner access. Never expose a development server publicly.
+3. If a private preview is unavailable or cannot load the required services,
+   follow [hosting selection](../../hosting-selection/SKILL.md) for an eligible
+   free draft on the intended project. Explain who can view it and obtain any
+   missing upload approval before uploading. You may set up preview hosting
+   before design review for this purpose. Apply the public draft checks below
+   and [release checks](verification.md). Deploy the built app to a preview
+   URL without changing production. Respect local-only or no-upload requests.
+4. Open the partner-facing URL, verify each enabled screen and check actual
+   market data. Share clickable links and identify any unavailable prices or
+   pending origin access. Never fake data or bypass origin checks. Reuse the
+   preview for revisions within the approved scope. Only the verified stable
+   production URL belongs in the Portal as the published DEX.
+5. If no accessible preview is possible, preserve the source and show actual
+   screenshots for visual feedback when available. Explain the limitation and
+   request only the needed access or approval, such as signing in through a
+   browser. Continue independent checks. Never claim an interactive preview
+   was delivered or publish to work around a review requirement.
+
 ## Portal launches
 
 Reuse confirmed choices and explicit skips from the brief and verified deployment record. With delegated design, choose defaults for missing preferences, use text branding and a generic icon if needed, and defer optional wallet pairing. Otherwise combine outstanding design questions into one request. Record decisions for updates. Delegating design never grants upload, replacement or spending permission.
 
-Before each public draft or production upload, verify all of the following. Keep local preview available while resolving missing items.
+Before each public draft or production upload, verify all of the following. Keep any available preview running while resolving missing items.
 
 - The brief’s confirmed Builder name matches the rendered trading footer exactly after `Operated by: ` on desktop and mobile. Preserve case, punctuation and internal spaces. Treat it as plain text. If absent or provisional, ask before uploading. Never substitute the DEX name or a wallet.
 - Match each enabled product’s ID and networks against the launch brief and reviewed build. A supplied ID, including a provisional one, is sufficient for deployment. Never ask for submission or save confirmation. Preserve registration and trading checks and report activation separately. Required product checks passed. Record the revision, build identifier and intended destination in the private deployment record. Recheck affected items after changes.
 - The intended account and provider site ID are verified. Never identify a replacement by display name alone. Verify plan eligibility and costs. Honor free-only constraints and obtain permission for replacement.
-- The requested design review and publication permissions cover this upload. Honor explicit “ask before publishing” instructions even with delegated design. Reuse valid authorization for the same target and scope.
+- A review draft needs upload permission and may precede design approval unless the partner requires review before any upload. Production requires the requested design review and publication permission. Honor explicit “ask before publishing” instructions even with delegated design. Reuse valid authorization for the same target and scope.
 
 ## Handoff
 

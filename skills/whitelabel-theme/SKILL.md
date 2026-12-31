@@ -5,7 +5,7 @@ description: Apply or revise a white-label brand and light/dark theme in the com
 
 # Brand whitelabel
 
-For aesthetic revisions, match the [private record](../whitelabel-launch/references/deployment-record.md), checkout, APP_ID, product IDs and preview origin locally. Reuse the verified server or restart it if needed. Skip hosting discovery, cloning and installation when the checkout and dependencies are verified. If identity is unclear, return to [setup](../whitelabel-launch/SKILL.md).
+For aesthetic revisions, match the [private record](../whitelabel-launch/references/deployment-record.md), checkout, APP_ID, product IDs and preview origin locally. Reuse the verified server or restart it if needed. Skip cloning and installation for a verified working checkout. Reuse preview access when available. If identity is unclear, return to [setup](../whitelabel-launch/SKILL.md).
 
 Read the branding sections of `README.md` and `SWAP.md`, `.env.example`, and `lib/partners/types.ts`. Reuse the supplied name, assets, colors, and mode; preserve unrelated existing settings on revisions. If a detail is unspecified, choose a sensible reversible default and say what was inferred. Offer text-only branding if no logo is supplied; do not invent a logo.
 
@@ -22,13 +22,15 @@ Never block the preview on an optional palette choice.
 1. Run the regular trading app with `SPOT_BRAND_PREVIEW=false` and developer
    tools off. Reuse a verified running preview or start `yarn dev` on a free
    loopback port. Confirm the actual origin and partner before sharing.
+   Follow [preview access](../whitelabel-launch/references/launch-policy.md#preview-access)
+   for local and cloud environments. Arrange an accessible private preview or
+   an authorized hosted draft yourself. Never ask the partner to run commands.
 2. Open the working app for the user when possible. Give clickable links on the
    same origin to each enabled screen. For combined apps include Spot `/swap`,
    Perps `/trade/BTC` and Portfolio `/trade/portfolio`. Show how to open
    orders with **Activity** in the Swap panel. Omit a separate Orders link.
    Check the final rendered screens and navigation. Keep the preview running
-   during review. If the user cannot reach localhost, use the environment's
-   private preview mechanism where available. Honor public upload approval.
+   during review. Share only links the partner can open.
 3. Show how to switch light and dark modes. Offer to keep the current look,
    change Spot only, change Perps only, or change both together or independently.
    Ask for desired changes in the context of the running preview. Honor choices

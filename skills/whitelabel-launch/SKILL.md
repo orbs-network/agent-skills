@@ -11,6 +11,12 @@ For design changes with a verified checkout go directly to stage 2. For a
 reviewed build and publication request go to stage 3. Recheck changed facts.
 Keep API-only integrations in their existing app.
 
+Handle all technical steps yourself. Never ask the partner to run Terminal
+commands, install tools, edit files, start a server or debug connectivity.
+Check whether you share the partner’s device or are working remotely. In the
+cloud, use the partner’s authorized persistent workspace for the checkout and
+backups. A path in your container does not establish access to their computer.
+
 ## 1. Discover and set up
 
 [Find the intended project](references/workspace-setup.md) without starting login.
@@ -32,7 +38,8 @@ Never infer one registration from another, the display name or APP_ID.
 Use the verified template URL in the launch brief or
 [orbs-network/whitelabel-frontend](https://github.com/orbs-network/whitelabel-frontend). Check access
 before cloning. Use the supplied permanent folder or a safe project slug under
-`~/Documents/Whitelabel/`. Resolve symlinks and clone only into an absent or empty
+`~/Documents/Whitelabel/` on the partner’s device. In a cloud workspace use
+the equivalent persistent project folder. Resolve symlinks and clone only into an absent or empty
 destination. Never substitute a standalone app, private monorepo or generic scaffold.
 Read the checkout's applicable instructions, README, SWAP.md, .env.example and
 lib/products.ts. Verify both route groups exist and `scripts/public-env.ts` supports separate Spot and Perps IDs.
@@ -77,7 +84,10 @@ registration status and settings. Save the preview origin and outstanding items.
 
 ## 2. Review the design
 
-Follow [theme review and revisions](../whitelabel-theme/SKILL.md). Show the
+Follow [theme review and revisions](../whitelabel-theme/SKILL.md) and
+[choose a preview the partner can open](references/launch-policy.md#preview-access).
+If localhost is inaccessible, arrange a private or authorized hosted preview
+before design review. Never send a remote loopback link. Show the
 working DEX and keep it running. Offer to keep the design, make specific edits,
 use a visual reference or propose a design. Repeat only affected checks per edit.
 Record approval for the reviewed version or explicit delegation after preview.
@@ -92,7 +102,7 @@ offer to handle publication with an eligible free service in the user's account.
 Use [hosting selection](../hosting-selection/SKILL.md) without requiring
 provider knowledge. Preserve existing targets. Confirm authorization for the
 intended upload and any replacement. Run [release verification](references/verification.md)
-and keep the local preview available if blocked. Finish only after verifying
+and keep the accessible preview available if blocked. Finish only after verifying
 the stable URL and updating the private record. Report enabled products,
 activation by product and chain, RPC and wallet status and remaining actions.
 Return the supplied Portal link. For missing Perps website access direct

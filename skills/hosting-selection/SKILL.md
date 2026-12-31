@@ -18,7 +18,7 @@ projects using the same non-interactive access. CLI flags alone are insufficient
 Never probe with Vercel project listing, whoami or other commands that might
 start login. If safe access is absent, expired, ambiguous or unverified, skip
 the listing and mark remote state unknown. Never infer that no site exists.
-Keep local work moving. Defer login to requested publication or explicit account setup.
+Keep local work moving. Defer login until an authorized hosted preview, requested publication or explicit account setup requires it.
 
 ## Choose hosting for the partner
 
